@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINI HUB</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101820;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ color:#00d9ff;font-size:22px;font-weight:bold;
+ padding:17px 5px 5px;
+}
+.sub{color:#aaa;font-size:13px;margin-bottom:15px}
+.page{display:none;padding:10px}
+#home{display:block}
+.app{
+ display:block;width:92%;margin:12px auto;padding:17px 8px;
+ border:0;border-radius:9px;background:#263e52;
+ color:white;font-size:17px;font-weight:bold;
+}
+.app:active{background:#087e9c}
+.back{
+ width:92%;padding:12px;margin:12px auto;
+ border:0;border-radius:7px;background:#087e9c;
+ color:white;font-size:16px;font-weight:bold;
+}
+h3{color:#00d9ff}
+input,select,textarea{
+ width:92%;padding:12px;margin:7px auto;
+ border:1px solid #00d9ff;border-radius:6px;
+ background:#263e52;color:white;font-size:15px;
+}
+.action{
+ width:92%;padding:12px;margin:7px auto;
+ border:0;border-radius:6px;background:#087e9c;
+ color:white;font-size:15px;
+}
+a{color:#00d9ff}
+.info{font-size:13px;color:#bbb}
+footer{color:#888;font-size:12px;padding:15px}
+
+/* WEATHER */
+.weatherbox{
+ background:#263e52;border-radius:10px;
+ padding:15px;margin:10px auto;width:96%;
+}
+.temp{font-size:43px;color:#00d9ff;font-weight:bold}
+.weatherdetail{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:9px;margin-top:15px;
+}
+.weatherdetail div{
+ background:#182b3b;padding:12px;border-radius:7px;
+ font-size:14px;
+}
+.forecast{
+ background:#182b3b;border-radius:7px;
+ padding:11px;margin:7px 0;font-size:14px;
+ display:flex;justify-content:space-between;gap:5px;
+}
+.smallbtn{
+ background:#087e9c;color:white;border:0;
+ padding:10px;border-radius:6px;margin:5px;
+}
+
+/* TELUGU CALENDAR */
+.calhead{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:12px 0;
+}
+.calhead button{
+ background:#087e9c;color:white;border:0;
+ padding:10px 14px;border-radius:6px;
+ font-size:18px;
+}
+.calgrid{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:3px;
+}
+.week{
+ color:#00d9ff;font-size:12px;padding:7px 0;
+}
+.day{
+ background:#263e52;border-radius:5px;
+ min-height:53px;padding:5px 1px;
+ font-size:13px;overflow:hidden;
+}
+.day b{display:block;font-size:15px}
+.day small{
+ display:block;font-size:9px;color:#b9d8e4;
+ margin-top:4px;
+}
+.day.today{border:1px solid #00d9ff}
+.day.selected{background:#087e9c}
+.day.empty{background:transparent}
+.calinfo{
+ background:#263e52;border-radius:9px;
+ padding:12px;margin-top:12px;text-align:left;
+ font-size:14px;line-height:1.8;
+}
+.calinfo strong{color:#00d9ff}
+.festival{color:#ffcf70}
+
+/* UNIT CONVERTER */
+.converterbox{
+ background:#263e52;border-radius:9px;
+ padding:12px;margin:10px auto;width:96%;
+}
+.converterbox input,.converterbox select{width:100%}
+.convertresult{
+ background:#182b3b;border-radius:8px;
+ padding:18px;margin:12px 0;
+ color:#00d9ff;font-size:23px;font-weight:bold;
+ overflow-wrap:anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>MINI HUB</header>
+<div class="sub">My Mini Apps</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+
+<button class="app" onclick="openPage('gmail')">✉ Gmail</button>
+<button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
+<button class="app" onclick="openPage('cricket')">🏏 Cricket Score</button>
+<button class="app" onclick="openPage('bbc')">📰 BBC News</button>
+<button class="app" onclick="openCalendar()">📅 తెలుగు క్యాలెండర్</button>
+<button class="app" onclick="openWeather()">🌦️ Weather</button>
+<button class="app" onclick="openPage('pdf')">📄 PDF Reader</button>
+<button class="app" onclick="openPage('stories')">📚 తెలుగు కథలు</button>
+<button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
+
+<footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
+</div>
+
+<!-- GMAIL -->
+<div id="gmail" class="page">
+<h3>GMAIL</h3>
+<button class="action" onclick="external('https://mail.google.com/mail/u/0/#inbox')">OPEN GMAIL INBOX</button>
+<p class="info">Your Gmail Inbox</p>
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- TRANSLATOR -->
+<div id="translate" class="page">
+<h3>GOOGLE TRANSLATOR</h3>
+
+<select id="from">
+<option value="te">Telugu</option>
+<option value="en">English</option>
+<option value="hi">Hindi</option>
+<option value="kn">Kannada</option>
+<option value="ta">Tamil</option>
+</select>
+
+<button class="action" onclick="swapLang()">⇅ SWAP</button>
+
+<select id="to">
+<option value="en">English</option>
+<option value="te">Telugu</option>
+<option value="hi">Hindi</option>
+<option value="kn">Kannada</option>
+<option value="ta">Tamil</option>
+</select>
+
+<textarea id="source" rows="3" placeholder="Enter text..."></textarea>
+<button class="action" onclick="translateText()">TRANSLATE</button>
+<textarea id="result" rows="4" placeholder="Translation..." readonly></textarea>
+<p id="status" class="info"></p>
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- CRICKET -->
+<div id="cricket" class="page">
+<h3>CRICKET SCORE</h3>
+<button class="action" onclick="external('https://www.cricbuzz.com/cricket-match/live-scores')">🏏 LIVE CRICKET SCORE</button>
+<p class="info">Live matches and score updates</p>
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- BBC NEWS -->
+<div id="bbc" class="page">
+<h3>BBC NEWS</h3>
+<button class="action" onclick="external('https://www.bbc.com/telugu')">📰 OPEN BBC NEWS TELUGU</button>
+<p class="info">Latest Telugu news updates from BBC</p>
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- TELUGU STORIES -->
+<div id="stories" class="page">
+<h3>📚 తెలుగు కథలు</h3>
+
+<p class="info">మీకు నచ్చిన కథల వెబ్‌సైట్ ఎంచుకోండి</p>
+
+<button class="action" onclick="external('https://www.manatelugukathalu.com/')">
+📖 మన తెలుగు కథలు
+</button>
+
+<button class="action" onclick="external('https://mytelugustories.in/')">
+📚 తెలుగు కథల లైబ్రరీ
+</button>
+
+<button class="action" onclick="external('https://telugu.pratilipi.com/')">
+❤️ ప్రతిలిపి కథలు
+</button>
+
+<p class="info">కొత్త కథలు, సీరియల్స్, నీతి కథలు మరియు ఇతర తెలుగు కథలు చదవండి.</p>
+
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- PDF -->
+<div id="pdf" class="page">
+<h3>PDF READER</h3>
+<input type="file" id="pdfFile" accept="application/pdf">
+<button class="action" onclick="openPDF()">OPEN PDF</button>
+<button class="action" onclick="closePDF()">CLOSE PDF</button>
+<div id="pdfStatus" class="info">Select a PDF file to read</div>
+<iframe id="pdfFrame" style="display:none;width:100%;height:65vh;border:1px solid #00d9ff;border-radius:6px;background:white;margin-top:10px"></iframe>
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- WEATHER -->
+<div id="weather" class="page">
+<h3>🌦️ WEATHER MINI</h3>
+
+<div class="weatherbox">
+ <div class="info" id="weatherPlace">PHONE LOCATION</div>
+ <div class="temp" id="temperature">--°C</div>
+ <div id="weatherText">Getting weather...</div>
+
+ <div class="weatherdetail">
+  <div>💧 Humidity<br><b id="humidity">--</b></div>
+  <div>🌬️ Wind<br><b id="wind">--</b></div>
+  <div>🌧️ Rain Chance<br><b id="rain">--</b></div>
+  <div>🌡️ Feels Like<br><b id="feels">--</b></div>
+ </div>
+</div>
+
+<h3>7 DAY FORECAST</h3>
+<div id="forecast" class="info">Loading forecast...</div>
+
+<button class="action" onclick="getWeather()">📍 REFRESH GPS WEATHER</button>
+
+<p class="info" id="weatherStatus">
+Allow location permission for accurate weather.
+</p>
+
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- TELUGU CALENDAR -->
+<div id="calendar" class="page">
+<h3>📅 తెలుగు పంచాంగం</h3>
+
+<p class="info">
+వేగేశ్వరపురం, తాళ్లపూడి మండలం<br>
+తూర్పు గోదావరి, ఆంధ్రప్రదేశ్
+</p>
+
+<div class="calhead">
+ <button onclick="changeMonth(-1)">❮</button>
+ <b id="monthTitle">తెలుగు క్యాలెండర్</b>
+ <button onclick="changeMonth(1)">❯</button>
+</div>
+
+<div class="calgrid" id="calendarGrid">
+ <div class="week">ఆది</div>
+ <div class="week">సోమ</div>
+ <div class="week">మంగళ</div>
+ <div class="week">బుధ</div>
+ <div class="week">గురు</div>
+ <div class="week">శుక్ర</div>
+ <div class="week">శని</div>
+</div>
+
+<div class="calinfo" id="panchangDetails">
+తేదీని ఎంచుకోండి.
+</div>
+
+<button class="action" onclick="loadCalendar()">🔄 REFRESH CALENDAR</button>
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- UNIT CONVERTER -->
+<div id="converter" class="page">
+<h3>🔄 UNIT CONVERTER</h3>
+
+<div class="converterbox">
+
+<select id="unitCategory" onchange="updateUnits()">
+<option value="length">Length / పొడవు</option>
+<option value="area">Land Area / భూమి కొలతలు</option>
+<option value="weight">Weight / బరువు</option>
+<option value="temperature">Temperature / ఉష్ణోగ్రత</option>
+</select>
+
+<input type="number" id="unitInput" placeholder="Enter value" oninput="convertUnit()">
+
+<select id="unitFrom" onchange="convertUnit()"></select>
+
+<p class="info">TO</p>
+
+<select id="unitTo" onchange="convertUnit()"></select>
+
+<div class="convertresult" id="unitResult">Result</div>
+
+<p class="info">Enter a value and select units to convert.</p>
+</div>
+
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
+<script>
+
+let pdfURL=null;
+
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.style.display='none';
+ });
+ document.getElementById(id).style.display='block';
+}
+
+function goHome(){
+ openPage('home');
+}
+
+function external(url){
+ window.open(url,'_blank');
+}
+
+// PDF
+function openPDF(){
+ let file=document.getElementById('pdfFile').files[0];
+
+ if(!file){
+  document.getElementById('pdfStatus').innerText='Please select a PDF file';
+  return;
+ }
+
+ if(file.type!=='application/pdf'){
+  document.getElementById('pdfStatus').innerText='Please select a PDF file';
+  return;
+ }
+
+ if(pdfURL) URL.revokeObjectURL(pdfURL);
+
+ pdfURL=URL.createObjectURL(file);
+
+ let frame=document.getElementById('pdfFrame');
+ frame.src=pdfURL+'#toolbar=1&navpanes=0';
+ frame.style.display='block';
+
+ document.getElementById('pdfStatus').innerText=file.name;
+}
+
+function closePDF(){
+ let frame=document.getElementById('pdfFrame');
+ frame.src='about:blank';
+ frame.style.display='none';
+
+ if(pdfURL){
+  URL.revokeObjectURL(pdfURL);
+  pdfURL=null;
+ }
+
+ document.getElementById('pdfFile').value='';
+ document.getElementById('pdfStatus').innerText='Select a PDF file to read';
+}
+
+// TRANSLATOR
+function swapLang(){
+ let f=document.getElementById('from');
+ let t=document.getElementById('to');
+ let old=f.value;
+ f.value=t.value;
+ t.value=old;
+}
+
+async function translateText(){
+ let text=document.getElementById('source').value;
+ let from=document.getElementById('from').value;
+ let to=document.getElementById('to').value;
+ let status=document.getElementById('status');
+ let result=document.getElementById('result');
+
+ if(!text.trim()) return;
+
+ status.innerText='Translating...';
+ result.value='';
+
+ try{
+  let url='https://api.mymemory.translated.net/get?q='+
+  encodeURIComponent(text)+'&langpair='+from+'|'+to;
+
+  let response=await fetch(url);
+  let data=await response.json();
+
+  result.value=data.responseData.translatedText;
+  status.innerText='Translation complete';
+
+ }catch(e){
+  status.innerText='Translation failed. Try again.';
+ }
+}
+
+// WEATHER MINI
+function openWeather(){
+ openPage('weather');
+ getWeather();
+}
+
+function weatherDescription(code){
+ if(code===0) return '☀️ Clear Sky';
+ if(code===1) return '🌤️ Mainly Clear';
+ if(code===2) return '⛅ Partly Cloudy';
+ if(code===3) return '☁️ Cloudy';
+ if(code>=45 && code<=48) return '🌫️ Fog';
+ if(code>=51 && code<=57) return '🌦️ Drizzle';
+ if(code>=61 && code<=67) return '🌧️ Rain';
+ if(code>=71 && code<=77) return '❄️ Snow';
+ if(code>=80 && code<=82) return '🌧️ Rain Showers';
+ if(code>=95) return '⛈️ Thunderstorm';
+ return 'Weather Update';
+}
+
+async function getWeather(){
+ const status=document.getElementById('weatherStatus');
+ status.innerText='Getting phone GPS location...';
+
+ if(!navigator.geolocation){
+  status.innerText='GPS is not supported by this browser.';
+  return;
+ }
+
+ navigator.geolocation.getCurrentPosition(
+  position=>{
+   let lat=position.coords.latitude;
+   let lon=position.coords.longitude;
+   fetchWeather(lat,lon);
+  },
+  error=>{
+   status.innerText='GPS permission failed. Allow location access and try again.';
+  },
+  {enableHighAccuracy:true,timeout:20000,maximumAge:300000}
+ );
+}
+
+async function fetchWeather(lat,lon){
+ const status=document.getElementById('weatherStatus');
+ status.innerText='Loading live weather...';
+
+ try{
+  let url='https://api.open-meteo.com/v1/forecast?latitude='+
+  lat+'&longitude='+lon+
+  '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m'+
+  '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'+
+  '&forecast_days=7&timezone=auto';
+
+  let response=await fetch(url);
+  if(!response.ok) throw new Error('Weather API error');
+
+  let data=await response.json();
+  let c=data.current;
+  let d=data.daily;
+
+  document.getElementById('weatherPlace').innerText=
+   'PHONE GPS: '+lat.toFixed(3)+', '+lon.toFixed(3);
+
+  document.getElementById('temperature').innerText=
+   Math.round(c.temperature_2m)+'°C';
+
+  document.getElementById('weatherText').innerText=
+   weatherDescription(c.weather_code);
+
+  document.getElementById('humidity').innerText=
+   c.relative_humidity_2m+'%';
+
+  document.getElementById('wind').innerText=
+   c.wind_speed_10m+' km/h';
+
+  document.getElementById('rain').innerText=
+   (d.precipitation_probability_max[0]??'--')+'%';
+
+  document.getElementById('feels').innerText=
+   Math.round(c.apparent_temperature)+'°C';
+
+  let forecast='';
+
+  for(let i=0;i<d.time.length;i++){
+   let date=new Date(d.time[i]+'T12:00:00');
+   let day=date.toLocaleDateString('en-IN',{weekday:'short'});
+
+   forecast+=`
+    <div class="forecast">
+     <span>${day} ${d.time[i].slice(5)}</span>
+     <span>${weatherDescription(d.weather_code[i])}</span>
+     <span>${Math.round(d.temperature_2m_min[i])}° - ${Math.round(d.temperature_2m_max[i])}°</span>
+    </div>`;
+  }
+
+  document.getElementById('forecast').innerHTML=forecast;
+  status.innerText='Updated: '+c.time.replace('T',' ');
+
+ }catch(e){
+  status.innerText='Weather loading failed. Check internet and retry.';
+ }
+}
+
+// TELUGU CALENDAR
+const CAL_LAT=17.11403;
+const CAL_LON=81.67141;
+const CAL_TZ='Asia/Kolkata';
+
+let calYear;
+let calMonth;
+let selectedDate='';
+
+function todayIST(){
+ return new Intl.DateTimeFormat('en-CA',{
+  timeZone:'Asia/Kolkata',
+  year:'numeric',month:'2-digit',day:'2-digit'
+ }).format(new Date());
+}
+
+function openCalendar(){
+ openPage('calendar');
+
+ if(!calYear){
+  let today=todayIST().split('-');
+  calYear=Number(today[0]);
+  calMonth=Number(today[1])-1;
+  selectedDate=todayIST();
+ }
+
+ loadCalendar();
+}
+
+function changeMonth(n){
+ calMonth+=n;
+
+ if(calMonth<0){
+  calMonth=11;
+  calYear--;
+ }
+ if(calMonth>11){
+  calMonth=0;
+  calYear++;
+ }
+
+ loadCalendar();
+}
+
+function formatDate(y,m,d){
+ return y+'-'+String(m+1).padStart(2,'0')+
+ '-'+String(d).padStart(2,'0');
+}
+
+async function loadCalendar(){
+ let grid=document.getElementById('calendarGrid');
+ let details=document.getElementById('panchangDetails');
+
+ grid.innerHTML=`
+ <div class="week">ఆది</div>
+ <div class="week">సోమ</div>
+ <div class="week">మంగళ</div>
+ <div class="week">బుధ</div>
+ <div class="week">గురు</div>
+ <div class="week">శుక్ర</div>
+ <div class="week">శని</div>`;
+
+ document.getElementById('monthTitle').innerText=
+  calYear+' / '+String(calMonth+1).padStart(2,'0');
+
+ details.innerText='తెలుగు క్యాలెండర్ లోడ్ అవుతోంది...';
+
+ try{
+  let url='https://telugupanchangam.app/api/panchangam/month?year='+
+  calYear+'&month='+(calMonth+1)+
+  '&lat='+CAL_LAT+'&lng='+CAL_LON+
+  '&tz='+CAL_TZ+'&lang=te';
+
+  let response=await fetch(url);
+  if(!response.ok) throw new Error('Calendar API error');
+
+  let result=await response.json();
+  let data=result.data;
+
+  if(data.monthName && data.monthName.te){
+   document.getElementById('monthTitle').innerText=
+    data.monthName.te+' - '+calYear;
+  }
+
+  let firstDay=new Date(calYear,calMonth,1).getDay();
+
+  for(let i=0;i<firstDay;i++){
+   let empty=document.createElement('div');
+   empty.className='day empty';
+   grid.appendChild(empty);
+  }
+
+  data.days.forEach(day=>{
+   let cell=document.createElement('div');
+   cell.className='day';
+
+   if(day.date===todayIST()) cell.classList.add('today');
+   if(day.date===selectedDate) cell.classList.add('selected');
+
+   cell.innerHTML=`
+    <b>${day.gregorianDay}</b>
+    <small>${day.tithi?.te||''}</small>`;
+
+   if(day.festivals && day.festivals.length){
+    cell.innerHTML+=`<small style="color:#ffcf70">★</small>`;
+   }
+
+   cell.onclick=()=>{
+    selectedDate=day.date;
+    loadCalendar();
+    loadPanchang(day.date);
+   };
+
+   grid.appendChild(cell);
+  });
+
+  loadPanchang(selectedDate||todayIST());
+
+ }catch(e){
+  details.innerText='క్యాలెండర్ లోడ్ కాలేదు. ఇంటర్నెట్ చెక్ చేసి Refresh చేయండి.';
+ }
+}
+
+async function loadPanchang(date){
+ let details=document.getElementById('panchangDetails');
+ details.innerHTML='పంచాంగం లోడ్ అవుతోంది...';
+
+ try{
+  let url='https://telugupanchangam.app/api/panchangam?date='+
+  date+'&lat='+CAL_LAT+'&lng='+CAL_LON+
+  '&tz='+CAL_TZ+'&lang=te';
+
+  let response=await fetch(url);
+  if(!response.ok) throw new Error('Panchang API error');
+
+  let result=await response.json();
+  let p=result.data;
+
+  function time(value){
+   if(!value) return '--';
+   return new Date(value).toLocaleTimeString('en-IN',{
+    timeZone:CAL_TZ,hour:'2-digit',minute:'2-digit'
+   });
+  }
+
+  let festivals='';
+  if(p.festivals && p.festivals.length){
+   festivals=p.festivals.map(f=>f.te).join(', ');
+  }else{
+   festivals='ప్రత్యేక పండుగ లేదు';
+  }
+
+  details.innerHTML=`
+   <div style="text-align:center;color:#00d9ff;font-weight:bold">
+    ${date}
+   </div>
+   <hr style="border-color:#426174">
+
+   <strong>సంవత్సరం:</strong> ${p.samvatsaram?.te||'--'}<br>
+   <strong>మాసం:</strong> ${p.masa?.te||'--'}<br>
+   <strong>పక్షం:</strong> ${p.paksha?.te||'--'}<br>
+   <strong>తిథి:</strong> ${p.tithi?.te||'--'}<br>
+   <strong>నక్షత్రం:</strong> ${p.nakshatra?.te||'--'}<br>
+   <strong>యోగం:</strong> ${p.yoga?.te||'--'}<br>
+   <strong>కరణం:</strong> ${p.karana?.te||'--'}<br>
+   <strong>వారం:</strong> ${p.vara?.te||'--'}<br>
+   <strong>ఋతువు:</strong> ${p.ritu?.te||'--'}<br>
+   <strong>ఆయనం:</strong> ${p.ayana?.te||'--'}<br>
+
+   <hr style="border-color:#426174">
+
+   <strong>సూర్యోదయం:</strong> ${time(p.sunrise)}<br>
+   <strong>సూర్యాస్తమయం:</strong> ${time(p.sunset)}<br>
+   <strong>చంద్రోదయం:</strong> ${time(p.moonrise)}<br>
+   <strong>చంద్రాస్తమయం:</strong> ${time(p.moonset)}<br>
+
+   <hr style="border-color:#426174">
+
+   <strong>రాహుకాలం:</strong>
+   ${time(p.rahukalam?.start)} - ${time(p.rahukalam?.end)}<br>
+
+   <strong>యమగండం:</strong>
+   ${time(p.yamagandam?.start)} - ${time(p.yamagandam?.end)}<br>
+
+   <strong>గుళికకాలం:</strong>
+   ${time(p.gulikaKalam?.start)} - ${time(p.gulikaKalam?.end)}<br>
+
+   <hr style="border-color:#426174">
+
+   <strong>పండుగలు:</strong>
+   <span class="festival">${festivals}</span>
+  `;
+
+ }catch(e){
+  details.innerText='ఈ తేదీ పంచాంగం పొందలేకపోయాం. మళ్ళీ ప్రయత్నించండి.';
+ }
+}
+
+// UNIT CONVERTER
+const unitData={
+ length:{
+  'Millimeter':0.001,
+  'Centimeter':0.01,
+  'Meter':1,
+  'Kilometer':1000,
+  'Inch':0.0254,
+  'Feet':0.3048,
+  'Yard':0.9144,
+  'Mile':1609.344
+ },
+ area:{
+  'Square Feet':1,
+  'Square Yard':9,
+  'Cent':435.6,
+  'Guntha':1089,
+  'Acre':43560,
+  'Hectare':107639.104,
+  'Square Meter':10.7639,
+  'Bigha (approx.)':27000
+ },
+ weight:{
+  'Milligram':0.000001,
+  'Gram':0.001,
+  'Kilogram':1,
+  'Quintal':100,
+  'Ton':1000,
+  'Pound':0.453592,
+  'Ounce':0.0283495
+ }
+};
+
+function updateUnits(){
+ let category=document.getElementById('unitCategory').value;
+ let from=document.getElementById('unitFrom');
+ let to=document.getElementById('unitTo');
+
+ from.innerHTML='';
+ to.innerHTML='';
+
+ if(category==='temperature'){
+  ['Celsius','Fahrenheit','Kelvin'].forEach(unit=>{
+   from.add(new Option(unit,unit));
+   to.add(new Option(unit,unit));
+  });
+ }else{
+  Object.keys(unitData[category]).forEach(unit=>{
+   from.add(new Option(unit,unit));
+   to.add(new Option(unit,unit));
+  });
+ }
+
+ if(category==='length'){
+  from.value='Feet';to.value='Meter';
+ }
+ if(category==='area'){
+  from.value='Cent';to.value='Acre';
+ }
+ if(category==='weight'){
+  from.value='Kilogram';to.value='Gram';
+ }
+
+ convertUnit();
+}
+
+function convertTemperature(value,from,to){
+ let c=value;
+
+ if(from==='Fahrenheit') c=(value-32)*5/9;
+ if(from==='Kelvin') c=value-273.15;
+
+ if(to==='Celsius') return c;
+ if(to==='Fahrenheit') return (c*9/5)+32;
+ if(to==='Kelvin') return c+273.15;
+}
+
+function convertUnit(){
+ let category=document.getElementById('unitCategory').value;
+ let value=parseFloat(document.getElementById('unitInput').value);
+ let from=document.getElementById('unitFrom').value;
+ let to=document.getElementById('unitTo').value;
+ let result=document.getElementById('unitResult');
+
+ if(!Number.isFinite(value)){
+  result.innerText='Result';
+  return;
+ }
+
+ let answer;
+
+ if(category==='temperature'){
+  answer=convertTemperature(value,from,to);
+ }else{
+  answer=value*unitData[category][from]/unitData[category][to];
+ }
+
+ result.innerText=Number(answer.toFixed(6)).toLocaleString('en-IN');
+}
+
+updateUnits();
+
+</script>
+
+</body>
+</html>
