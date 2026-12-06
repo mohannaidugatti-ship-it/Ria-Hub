@@ -1,6 +1,8 @@
+
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MINI HUB</title>
 
@@ -39,7 +41,6 @@ input,select,textarea{
  border:0;border-radius:6px;background:#087e9c;
  color:white;font-size:15px;
 }
-a{color:#00d9ff}
 .info{font-size:13px;color:#bbb}
 footer{color:#888;font-size:12px;padding:15px}
 
@@ -62,10 +63,6 @@ footer{color:#888;font-size:12px;padding:15px}
  padding:11px;margin:7px 0;font-size:14px;
  display:flex;justify-content:space-between;gap:5px;
 }
-.smallbtn{
- background:#087e9c;color:white;border:0;
- padding:10px;border-radius:6px;margin:5px;
-}
 
 /* CALENDAR */
 .calhead{
@@ -74,16 +71,12 @@ footer{color:#888;font-size:12px;padding:15px}
 }
 .calhead button{
  background:#087e9c;color:white;border:0;
- padding:10px 14px;border-radius:6px;
- font-size:18px;
+ padding:10px 14px;border-radius:6px;font-size:18px;
 }
 .calgrid{
- display:grid;grid-template-columns:repeat(7,1fr);
- gap:3px;
+ display:grid;grid-template-columns:repeat(7,1fr);gap:3px;
 }
-.week{
- color:#00d9ff;font-size:12px;padding:7px 0;
-}
+.week{color:#00d9ff;font-size:12px;padding:7px 0}
 .day{
  background:#263e52;border-radius:5px;
  min-height:53px;padding:5px 1px;
@@ -91,8 +84,7 @@ footer{color:#888;font-size:12px;padding:15px}
 }
 .day b{display:block;font-size:15px}
 .day small{
- display:block;font-size:9px;color:#b9d8e4;
- margin-top:4px;
+ display:block;font-size:9px;color:#b9d8e4;margin-top:4px;
 }
 .day.today{border:1px solid #00d9ff}
 .day.selected{background:#087e9c}
@@ -127,14 +119,12 @@ footer{color:#888;font-size:12px;padding:15px}
 
 <!-- HOME -->
 <div id="home" class="page">
-
 <button class="app" onclick="openPage('gmail')">✉ Gmail</button>
 <button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
 <button class="app" onclick="openPage('cricket')">🏏 Cricket Score</button>
 <button class="app" onclick="openCalendar()">📅 Calendar</button>
 <button class="app" onclick="openWeather()">🌦️ Weather</button>
 <button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
-
 <footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
 </div>
 
@@ -204,11 +194,7 @@ footer{color:#888;font-size:12px;padding:15px}
 <div id="forecast" class="info">Loading forecast...</div>
 
 <button class="action" onclick="getWeather()">📍 REFRESH GPS WEATHER</button>
-
-<p class="info" id="weatherStatus">
-Allow location permission for accurate weather.
-</p>
-
+<p class="info" id="weatherStatus">Allow location permission for accurate weather.</p>
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
@@ -237,10 +223,7 @@ Allow location permission for accurate weather.
  <div class="week">శని</div>
 </div>
 
-<div class="calinfo" id="panchangDetails">
-తేదీని ఎంచుకోండి.
-</div>
-
+<div class="calinfo" id="panchangDetails">తేదీని ఎంచుకోండి.</div>
 <button class="action" onclick="loadCalendar()">🔄 REFRESH CALENDAR</button>
 <button class="back" onclick="goHome()">BACK</button>
 </div>
@@ -250,7 +233,6 @@ Allow location permission for accurate weather.
 <h3>🔄 UNIT CONVERTER</h3>
 
 <div class="converterbox">
-
 <select id="unitCategory" onchange="updateUnits()">
 <option value="length">Length / పొడవు</option>
 <option value="area">Land Area / భూమి కొలతలు</option>
@@ -259,15 +241,10 @@ Allow location permission for accurate weather.
 </select>
 
 <input type="number" id="unitInput" placeholder="Enter value" oninput="convertUnit()">
-
 <select id="unitFrom" onchange="convertUnit()"></select>
-
 <p class="info">TO</p>
-
 <select id="unitTo" onchange="convertUnit()"></select>
-
 <div class="convertresult" id="unitResult">Result</div>
-
 <p class="info">Enter a value and select units to convert.</p>
 </div>
 
@@ -276,6 +253,7 @@ Allow location permission for accurate weather.
 
 <script>
 
+// PAGE NAVIGATION
 function openPage(id){
  document.querySelectorAll('.page').forEach(p=>{
   p.style.display='none';
@@ -327,7 +305,7 @@ async function translateText(){
  }
 }
 
-// WEATHER MINI
+// WEATHER
 function openWeather(){
  openPage('weather');
  getWeather();
@@ -474,11 +452,6 @@ function changeMonth(n){
  loadCalendar();
 }
 
-function formatDate(y,m,d){
- return y+'-'+String(m+1).padStart(2,'0')+
- '-'+String(d).padStart(2,'0');
-}
-
 async function loadCalendar(){
  let grid=document.getElementById('calendarGrid');
  let details=document.getElementById('panchangDetails');
@@ -495,7 +468,7 @@ async function loadCalendar(){
  document.getElementById('monthTitle').innerText=
   calYear+' / '+String(calMonth+1).padStart(2,'0');
 
- details.innerText='తెలుగు క్యాలెండర్ లోడ్ అవుతోంది...';
+ details.innerText='క్యాలెండర్ లోడ్ అవుతోంది...';
 
  try{
   let url='https://telugupanchangam.app/api/panchangam/month?year='+
@@ -731,6 +704,5 @@ function convertUnit(){
 updateUnits();
 
 </script>
-
 </body>
 </html>
