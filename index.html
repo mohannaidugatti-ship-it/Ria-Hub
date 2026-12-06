@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -67,7 +68,7 @@ footer{color:#888;font-size:12px;padding:15px}
  padding:10px;border-radius:6px;margin:5px;
 }
 
-/* TELUGU CALENDAR */
+/* CALENDAR */
 .calhead{
  display:flex;justify-content:space-between;
  align-items:center;margin:12px 0;
@@ -131,11 +132,8 @@ footer{color:#888;font-size:12px;padding:15px}
 <button class="app" onclick="openPage('gmail')">✉ Gmail</button>
 <button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
 <button class="app" onclick="openPage('cricket')">🏏 Cricket Score</button>
-<button class="app" onclick="openPage('bbc')">📰 BBC News</button>
-<button class="app" onclick="openCalendar()">📅 తెలుగు క్యాలెండర్</button>
+<button class="app" onclick="openCalendar()">📅 Calendar</button>
 <button class="app" onclick="openWeather()">🌦️ Weather</button>
-<button class="app" onclick="openPage('pdf')">📄 PDF Reader</button>
-<button class="app" onclick="openPage('stories')">📚 తెలుగు కథలు</button>
 <button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
 
 <footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
@@ -186,48 +184,6 @@ footer{color:#888;font-size:12px;padding:15px}
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
-<!-- BBC NEWS -->
-<div id="bbc" class="page">
-<h3>BBC NEWS</h3>
-<button class="action" onclick="external('https://www.bbc.com/telugu')">📰 OPEN BBC NEWS TELUGU</button>
-<p class="info">Latest Telugu news updates from BBC</p>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
-<!-- TELUGU STORIES -->
-<div id="stories" class="page">
-<h3>📚 తెలుగు కథలు</h3>
-
-<p class="info">మీకు నచ్చిన కథల వెబ్‌సైట్ ఎంచుకోండి</p>
-
-<button class="action" onclick="external('https://www.manatelugukathalu.com/')">
-📖 మన తెలుగు కథలు
-</button>
-
-<button class="action" onclick="external('https://mytelugustories.in/')">
-📚 తెలుగు కథల లైబ్రరీ
-</button>
-
-<button class="action" onclick="external('https://telugu.pratilipi.com/')">
-❤️ ప్రతిలిపి కథలు
-</button>
-
-<p class="info">కొత్త కథలు, సీరియల్స్, నీతి కథలు మరియు ఇతర తెలుగు కథలు చదవండి.</p>
-
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
-<!-- PDF -->
-<div id="pdf" class="page">
-<h3>PDF READER</h3>
-<input type="file" id="pdfFile" accept="application/pdf">
-<button class="action" onclick="openPDF()">OPEN PDF</button>
-<button class="action" onclick="closePDF()">CLOSE PDF</button>
-<div id="pdfStatus" class="info">Select a PDF file to read</div>
-<iframe id="pdfFrame" style="display:none;width:100%;height:65vh;border:1px solid #00d9ff;border-radius:6px;background:white;margin-top:10px"></iframe>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
 <!-- WEATHER -->
 <div id="weather" class="page">
 <h3>🌦️ WEATHER MINI</h3>
@@ -257,9 +213,9 @@ Allow location permission for accurate weather.
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
-<!-- TELUGU CALENDAR -->
+<!-- CALENDAR -->
 <div id="calendar" class="page">
-<h3>📅 తెలుగు పంచాంగం</h3>
+<h3>📅 CALENDAR</h3>
 
 <p class="info">
 వేగేశ్వరపురం, తాళ్లపూడి మండలం<br>
@@ -268,7 +224,7 @@ Allow location permission for accurate weather.
 
 <div class="calhead">
  <button onclick="changeMonth(-1)">❮</button>
- <b id="monthTitle">తెలుగు క్యాలెండర్</b>
+ <b id="monthTitle">Calendar</b>
  <button onclick="changeMonth(1)">❯</button>
 </div>
 
@@ -321,8 +277,6 @@ Allow location permission for accurate weather.
 
 <script>
 
-let pdfURL=null;
-
 function openPage(id){
  document.querySelectorAll('.page').forEach(p=>{
   p.style.display='none';
@@ -336,45 +290,6 @@ function goHome(){
 
 function external(url){
  window.open(url,'_blank');
-}
-
-// PDF
-function openPDF(){
- let file=document.getElementById('pdfFile').files[0];
-
- if(!file){
-  document.getElementById('pdfStatus').innerText='Please select a PDF file';
-  return;
- }
-
- if(file.type!=='application/pdf'){
-  document.getElementById('pdfStatus').innerText='Please select a PDF file';
-  return;
- }
-
- if(pdfURL) URL.revokeObjectURL(pdfURL);
-
- pdfURL=URL.createObjectURL(file);
-
- let frame=document.getElementById('pdfFrame');
- frame.src=pdfURL+'#toolbar=1&navpanes=0';
- frame.style.display='block';
-
- document.getElementById('pdfStatus').innerText=file.name;
-}
-
-function closePDF(){
- let frame=document.getElementById('pdfFrame');
- frame.src='about:blank';
- frame.style.display='none';
-
- if(pdfURL){
-  URL.revokeObjectURL(pdfURL);
-  pdfURL=null;
- }
-
- document.getElementById('pdfFile').value='';
- document.getElementById('pdfStatus').innerText='Select a PDF file to read';
 }
 
 // TRANSLATOR
@@ -516,7 +431,7 @@ async function fetchWeather(lat,lon){
  }
 }
 
-// TELUGU CALENDAR
+// CALENDAR
 const CAL_LAT=17.11403;
 const CAL_LON=81.67141;
 const CAL_TZ='Asia/Kolkata';
