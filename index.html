@@ -44,26 +44,6 @@ input,select,textarea{
 .info{font-size:13px;color:#bbb}
 footer{color:#888;font-size:12px;padding:15px}
 
-/* WEATHER */
-.weatherbox{
- background:#263e52;border-radius:10px;
- padding:15px;margin:10px auto;width:96%;
-}
-.temp{font-size:43px;color:#00d9ff;font-weight:bold}
-.weatherdetail{
- display:grid;grid-template-columns:1fr 1fr;
- gap:9px;margin-top:15px;
-}
-.weatherdetail div{
- background:#182b3b;padding:12px;border-radius:7px;
- font-size:14px;
-}
-.forecast{
- background:#182b3b;border-radius:7px;
- padding:11px;margin:7px 0;font-size:14px;
- display:flex;justify-content:space-between;gap:5px;
-}
-
 /* CALENDAR */
 .calhead{
  display:flex;justify-content:space-between;
@@ -121,9 +101,7 @@ footer{color:#888;font-size:12px;padding:15px}
 <div id="home" class="page">
 <button class="app" onclick="openPage('gmail')">✉ Gmail</button>
 <button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
-<button class="app" onclick="openPage('cricket')">🏏 Cricket Score</button>
 <button class="app" onclick="openCalendar()">📅 Calendar</button>
-<button class="app" onclick="openWeather()">🌦️ Weather</button>
 <button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
 <footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
 </div>
@@ -162,39 +140,6 @@ footer{color:#888;font-size:12px;padding:15px}
 <button class="action" onclick="translateText()">TRANSLATE</button>
 <textarea id="result" rows="4" placeholder="Translation..." readonly></textarea>
 <p id="status" class="info"></p>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
-<!-- CRICKET -->
-<div id="cricket" class="page">
-<h3>CRICKET SCORE</h3>
-<button class="action" onclick="external('https://www.cricbuzz.com/cricket-match/live-scores')">🏏 LIVE CRICKET SCORE</button>
-<p class="info">Live matches and score updates</p>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
-<!-- WEATHER -->
-<div id="weather" class="page">
-<h3>🌦️ WEATHER MINI</h3>
-
-<div class="weatherbox">
- <div class="info" id="weatherPlace">PHONE LOCATION</div>
- <div class="temp" id="temperature">--°C</div>
- <div id="weatherText">Getting weather...</div>
-
- <div class="weatherdetail">
-  <div>💧 Humidity<br><b id="humidity">--</b></div>
-  <div>🌬️ Wind<br><b id="wind">--</b></div>
-  <div>🌧️ Rain Chance<br><b id="rain">--</b></div>
-  <div>🌡️ Feels Like<br><b id="feels">--</b></div>
- </div>
-</div>
-
-<h3>7 DAY FORECAST</h3>
-<div id="forecast" class="info">Loading forecast...</div>
-
-<button class="action" onclick="getWeather()">📍 REFRESH GPS WEATHER</button>
-<p class="info" id="weatherStatus">Allow location permission for accurate weather.</p>
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
@@ -302,109 +247,6 @@ async function translateText(){
 
  }catch(e){
   status.innerText='Translation failed. Try again.';
- }
-}
-
-// WEATHER
-function openWeather(){
- openPage('weather');
- getWeather();
-}
-
-function weatherDescription(code){
- if(code===0) return '☀️ Clear Sky';
- if(code===1) return '🌤️ Mainly Clear';
- if(code===2) return '⛅ Partly Cloudy';
- if(code===3) return '☁️ Cloudy';
- if(code>=45 && code<=48) return '🌫️ Fog';
- if(code>=51 && code<=57) return '🌦️ Drizzle';
- if(code>=61 && code<=67) return '🌧️ Rain';
- if(code>=71 && code<=77) return '❄️ Snow';
- if(code>=80 && code<=82) return '🌧️ Rain Showers';
- if(code>=95) return '⛈️ Thunderstorm';
- return 'Weather Update';
-}
-
-async function getWeather(){
- const status=document.getElementById('weatherStatus');
- status.innerText='Getting phone GPS location...';
-
- if(!navigator.geolocation){
-  status.innerText='GPS is not supported by this browser.';
-  return;
- }
-
- navigator.geolocation.getCurrentPosition(
-  position=>{
-   let lat=position.coords.latitude;
-   let lon=position.coords.longitude;
-   fetchWeather(lat,lon);
-  },
-  error=>{
-   status.innerText='GPS permission failed. Allow location access and try again.';
-  },
-  {enableHighAccuracy:true,timeout:20000,maximumAge:300000}
- );
-}
-
-async function fetchWeather(lat,lon){
- const status=document.getElementById('weatherStatus');
- status.innerText='Loading live weather...';
-
- try{
-  let url='https://api.open-meteo.com/v1/forecast?latitude='+
-  lat+'&longitude='+lon+
-  '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m'+
-  '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'+
-  '&forecast_days=7&timezone=auto';
-
-  let response=await fetch(url);
-  if(!response.ok) throw new Error('Weather API error');
-
-  let data=await response.json();
-  let c=data.current;
-  let d=data.daily;
-
-  document.getElementById('weatherPlace').innerText=
-   'PHONE GPS: '+lat.toFixed(3)+', '+lon.toFixed(3);
-
-  document.getElementById('temperature').innerText=
-   Math.round(c.temperature_2m)+'°C';
-
-  document.getElementById('weatherText').innerText=
-   weatherDescription(c.weather_code);
-
-  document.getElementById('humidity').innerText=
-   c.relative_humidity_2m+'%';
-
-  document.getElementById('wind').innerText=
-   c.wind_speed_10m+' km/h';
-
-  document.getElementById('rain').innerText=
-   (d.precipitation_probability_max[0]??'--')+'%';
-
-  document.getElementById('feels').innerText=
-   Math.round(c.apparent_temperature)+'°C';
-
-  let forecast='';
-
-  for(let i=0;i<d.time.length;i++){
-   let date=new Date(d.time[i]+'T12:00:00');
-   let day=date.toLocaleDateString('en-IN',{weekday:'short'});
-
-   forecast+=`
-    <div class="forecast">
-     <span>${day} ${d.time[i].slice(5)}</span>
-     <span>${weatherDescription(d.weather_code[i])}</span>
-     <span>${Math.round(d.temperature_2m_min[i])}° - ${Math.round(d.temperature_2m_max[i])}°</span>
-    </div>`;
-  }
-
-  document.getElementById('forecast').innerHTML=forecast;
-  status.innerText='Updated: '+c.time.replace('T',' ');
-
- }catch(e){
-  status.innerText='Weather loading failed. Check internet and retry.';
  }
 }
 
