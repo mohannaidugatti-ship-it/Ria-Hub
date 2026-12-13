@@ -89,6 +89,54 @@ footer{color:#888;font-size:12px;padding:15px}
  color:#00d9ff;font-size:23px;font-weight:bold;
  overflow-wrap:anywhere;
 }
+
+/* PNR */
+.pnrbox{
+ background:#263e52;border-radius:9px;
+ padding:12px;margin:10px auto;width:96%;
+ text-align:left;
+}
+.pnrbox h3{text-align:center}
+.pnrbox input{width:100%}
+.pnrbutton{
+ width:100%;padding:13px;margin:8px 0;
+ border:0;border-radius:7px;
+ background:#087e9c;color:white;
+ font-size:16px;font-weight:bold;
+}
+.pnrbutton:disabled{opacity:.5}
+.pnr-card{
+ background:#182b3b;border-radius:8px;
+ padding:12px;margin:12px 0;text-align:left;
+ overflow-wrap:anywhere;
+}
+.pnr-card h3{margin-top:4px}
+.pnr-item{
+ display:flex;justify-content:space-between;
+ gap:10px;padding:9px 0;
+ border-bottom:1px solid #354b60;
+ font-size:13px;
+}
+.pnr-item:last-child{border:0}
+.pnr-item span:first-child{color:#b9cce0}
+.pnr-item strong{text-align:right;overflow-wrap:anywhere}
+.pnr-passenger{
+ background:#263e52;padding:10px;
+ border-radius:8px;margin:9px 0;
+}
+.pnr-status{
+ padding:11px;border-radius:7px;
+ background:#142b39;color:#77e7ff;
+ margin-top:10px;font-size:13px;line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.pnr-error{background:#3a1d25;color:#ffb6c1}
+.pnr-warn{background:#33291a;color:#ffd58a}
+.pnr-small{
+ color:#91a6bd;font-size:12px;
+ line-height:1.5;margin:12px 0;
+}
+.hidden{display:none!important}
 </style>
 </head>
 
@@ -102,6 +150,7 @@ footer{color:#888;font-size:12px;padding:15px}
 <button class="app" onclick="openPage('gmail')">✉ Gmail</button>
 <button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
 <button class="app" onclick="openCalendar()">📅 Calendar</button>
+<button class="app" onclick="openPage('pnr')">🚆 Train PNR Status</button>
 <button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
 <footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
 </div>
@@ -173,6 +222,88 @@ footer{color:#888;font-size:12px;padding:15px}
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
+<!-- PNR STATUS -->
+<div id="pnr" class="page">
+
+<h3>🚆 TRAIN PNR STATUS</h3>
+
+<!-- API KEY FIRST SCREEN -->
+<div id="apiKeyScreen" class="pnrbox">
+<h3>🔑 API KEY SETUP</h3>
+<p class="info">
+Enter your RailRadar API Key to activate PNR enquiry.
+</p>
+
+<input
+ id="apiKeyInput"
+ type="password"
+ placeholder="Enter API Key"
+ autocomplete="off">
+
+<button class="pnrbutton" onclick="saveAPIKey()">
+SAVE API KEY
+</button>
+
+<p id="keyMessage" class="info"></p>
+</div>
+
+<!-- SEARCH SCREEN -->
+<div id="pnrSearchScreen" class="pnrbox hidden">
+
+<h3>🎫 PNR STATUS</h3>
+
+<input
+ id="pnr"
+ type="tel"
+ inputmode="numeric"
+ maxlength="10"
+ placeholder="Enter 10 Digit PNR">
+
+<button class="pnrbutton" id="searchBtn" onclick="searchPNR()">
+SEARCH
+</button>
+
+<div id="message"></div>
+
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="hidden">
+
+<div class="pnr-card">
+<h3>🎫 TICKET DETAILS</h3>
+<div id="ticket"></div>
+</div>
+
+<div class="pnr-card">
+<h3>👥 PASSENGER DETAILS</h3>
+<div id="passengers"></div>
+</div>
+
+<div class="pnr-card">
+<h3>🚉 TRAIN RUNNING STATUS</h3>
+<div id="running"></div>
+</div>
+
+<div class="pnr-card">
+<h3>📍 PLATFORM & COACH POSITION</h3>
+<div id="coachPosition"></div>
+</div>
+
+<button class="pnrbutton" onclick="refreshLive()">
+REFRESH LIVE DETAILS
+</button>
+
+</div>
+
+<p class="pnr-small">
+Live train, platform and coach information depend on data availability.
+Please verify important journey details with official railway sources.
+</p>
+
+<button class="back" onclick="goHome()">BACK</button>
+</div>
+
 <!-- UNIT CONVERTER -->
 <div id="converter" class="page">
 <h3>🔄 UNIT CONVERTER</h3>
@@ -204,6 +335,10 @@ function openPage(id){
   p.style.display='none';
  });
  document.getElementById(id).style.display='block';
+
+ if(id==='pnr'){
+  updatePNRScreen();
+ }
 }
 
 function goHome(){
@@ -443,6 +578,327 @@ async function loadPanchang(date){
  }
 }
 
+// PNR API KEY SETUP
+const RAIL_API='https://api.railradar.in';
+
+let currentTicket=null;
+let currentPNR='';
+
+function updatePNRScreen(){
+ const key=localStorage.getItem('railradar_key');
+
+ if(key){
+  document.getElementById('apiKeyScreen').classList.add('hidden');
+  document.getElementById('pnrSearchScreen').classList.remove('hidden');
+ }else{
+  document.getElementById('apiKeyScreen').classList.remove('hidden');
+  document.getElementById('pnrSearchScreen').classList.add('hidden');
+ }
+}
+
+function saveAPIKey(){
+ const key=document.getElementById('apiKeyInput').value.trim();
+ const msg=document.getElementById('keyMessage');
+
+ if(!key){
+  msg.innerText='Please enter your API Key.';
+  return;
+ }
+
+ localStorage.setItem('railradar_key',key);
+
+ document.getElementById('apiKeyInput').value='';
+ msg.innerText='API Key saved successfully.';
+
+ updatePNRScreen();
+}
+
+function showMessage(text,type){
+ const box=document.getElementById('message');
+ box.className='pnr-status '+(type==='error'?'pnr-error':type==='warn'?'pnr-warn':'');
+ box.textContent=text;
+}
+
+function esc(value){
+ return String(value ?? 'Not available').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+function item(label,value){
+ return `<div class="pnr-item"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
+}
+
+function show(id,html){
+ document.getElementById(id).innerHTML=html;
+}
+
+async function apiGet(path){
+ const key=localStorage.getItem('railradar_key');
+
+ if(!key){
+  throw new Error('API Key not found. Please enter your API Key again.');
+ }
+
+ const response=await fetch(RAIL_API+path,{
+  method:'GET',
+  headers:{
+   'Authorization':'Bearer '+key,
+   'Accept':'application/json'
+  }
+ });
+
+ let json;
+
+ try{
+  json=await response.json();
+ }catch(e){
+  throw new Error('Invalid response from API.');
+ }
+
+ if(!response.ok || json.success===false){
+  throw new Error(json.error?.message || json.message || ('API error: '+response.status));
+ }
+
+ return json.data ?? json;
+}
+
+function formatDate(value){
+ if(!value)return 'Not available';
+ const d=new Date(value+'T00:00:00');
+ return isNaN(d)?value:d.toLocaleDateString('en-IN');
+}
+
+function formatTime(value){
+ if(!value)return 'Not available';
+ const d=new Date(value);
+ if(!isNaN(d)){
+  return d.toLocaleTimeString('en-IN',{
+   hour:'2-digit',
+   minute:'2-digit',
+   hour12:true
+  });
+ }
+ return value;
+}
+
+function showPNR(data){
+ const train=data.train||{};
+ const journey=data.journey||{};
+ const chart=data.charting||{};
+ const passengers=Array.isArray(data.passengers)?data.passengers:[];
+
+ show('ticket',
+  item('PNR Number',data.pnrNumber)+
+  item('Train Number',train.number)+
+  item('Train Name',train.name)+
+  item('From',train.source?.name+' ('+(train.source?.code||'-')+')')+
+  item('To',train.destination?.name+' ('+(train.destination?.code||'-')+')')+
+  item('Boarding Station',train.boardingPoint?.name+' ('+(train.boardingPoint?.code||'-')+')')+
+  item('Journey Date',formatDate(journey.date))+
+  item('Class',journey.class)+
+  item('Quota',journey.quota)+
+  item('Chart Status',chart.status||(chart.isPrepared?'Prepared':'Not available'))
+ );
+
+ if(!passengers.length){
+  show('passengers','Passenger details are not available.');
+ }else{
+  show('passengers',passengers.map(p=>`
+   <div class="pnr-passenger">
+    <strong>Passenger ${esc(p.passengerNumber)}</strong>
+    ${item('Booking Status',p.bookingStatus)}
+    ${item('Current Status',p.currentStatus)}
+    ${item('Coach',p.coach)}
+    ${item('Berth Number',p.berthNumber)}
+    ${item('Berth Type',p.berthCode)}
+   </div>
+  `).join(''));
+ }
+
+ return {train,journey,passengers};
+}
+
+async function searchPNR(){
+ const pnr=document.getElementById('pnr').value.trim();
+
+ if(!/^\d{10}$/.test(pnr)){
+  showMessage('Please enter a valid 10-digit PNR number.','error');
+  return;
+ }
+
+ const btn=document.getElementById('searchBtn');
+
+ btn.disabled=true;
+ btn.textContent='PLEASE WAIT...';
+
+ document.getElementById('results').classList.add('hidden');
+
+ showMessage('Getting ticket details...','');
+
+ try{
+  const data=await apiGet('/v1/pnr/'+encodeURIComponent(pnr));
+
+  currentPNR=pnr;
+  currentTicket=showPNR(data);
+
+  document.getElementById('results').classList.remove('hidden');
+
+  showMessage('PNR details loaded. Getting live train information...','');
+
+  await loadLiveDetails();
+
+ }catch(error){
+  showMessage(error.message,'error');
+ }finally{
+  btn.disabled=false;
+  btn.textContent='SEARCH';
+ }
+}
+
+async function loadLiveDetails(){
+ if(!currentTicket)return;
+
+ const train=currentTicket.train;
+ const journey=currentTicket.journey;
+
+ const number=train.number;
+ const station=train.boardingPoint?.code;
+ const date=journey.date;
+
+ if(!number){
+  show('running','Train number is not available in this PNR.');
+  show('coachPosition','Coach position cannot be checked.');
+  return;
+ }
+
+ const livePath='/v1/trains/'+encodeURIComponent(number)+'/live'+
+  (date?'?date='+encodeURIComponent(date):'');
+
+ const tasks=[
+  apiGet(livePath),
+  station?
+   apiGet('/v1/trains/'+encodeURIComponent(number)+
+   '/coaches/'+encodeURIComponent(station)):
+   Promise.reject(new Error('Boarding station code unavailable'))
+ ];
+
+ const [liveResult,coachResult]=await Promise.allSettled(tasks);
+
+ if(liveResult.status==='fulfilled'){
+  showLive(liveResult.value,station);
+ }else{
+  show('running',`<div class="pnr-status pnr-warn">${esc(liveResult.reason.message)}</div>`);
+ }
+
+ if(coachResult.status==='fulfilled'){
+  showCoach(coachResult.value);
+ }else{
+  show('coachPosition',`<div class="pnr-status pnr-warn">${esc(coachResult.reason.message)}</div>`);
+ }
+
+ showMessage('Ticket enquiry completed. Check the latest information below.','success');
+}
+
+function showLive(data,stationCode){
+ const route=Array.isArray(data.route)?data.route:[];
+ const stop=route.find(s=>
+  String(s.stationCode||'').toUpperCase()===
+  String(stationCode||'').toUpperCase()
+ );
+
+ const current=data.currentLocation||{};
+ const next=data.nextHalt||{};
+
+ let arrival='Not available';
+ let departure='Not available';
+ let platform=stop?.platform||'Not available';
+
+ if(stop){
+  arrival=formatTime(
+   stop.actualArrival||
+   stop.estimatedArrival||
+   stop.expectedArrival||
+   stop.scheduledArrival
+  );
+
+  departure=formatTime(
+   stop.actualDeparture||
+   stop.estimatedDeparture||
+   stop.expectedDeparture||
+   stop.scheduledDeparture
+  );
+
+  if(stop.delayArrival && stop.scheduledArrival && !stop.actualArrival){
+   arrival='Scheduled '+formatTime(stop.scheduledArrival)+
+   ' (delay '+stop.delayArrival+' min)';
+  }
+ }
+
+ show('running',
+  item('Train Status',data.status)+
+  item('Current Location',current.stationName||current.stationCode)+
+  item('Delay',data.delayMinutes!=null?data.delayMinutes+' minutes':'Not available')+
+  item('Next Station',next.stationName||next.stationCode)+
+  item('Boarding Station Arrival',arrival)+
+  item('Boarding Station Departure',departure)+
+  item('Platform (Live)',platform)+
+  item('Last Updated',data.lastUpdatedAt?new Date(data.lastUpdatedAt).toLocaleString('en-IN'):'Not available')
+ );
+}
+
+function showCoach(data){
+ const station=data.station||{};
+ const passengers=currentTicket?.passengers||[];
+ const coachList=Array.isArray(data.rake)?data.rake:[];
+
+ let html=
+  item('Station',station.name||station.code)+
+  item('Platform Number',station.platform||'Not available')+
+  item('Total Coaches',data.totalCoaches)+
+  item('Coach Order',data.formation||'Not available');
+
+ passengers.forEach(p=>{
+  if(!p.coach)return;
+
+  const found=coachList.find(c=>
+   String(c.code||'').toUpperCase()===
+   String(p.coach).toUpperCase()
+  );
+
+  html+=`<div class="pnr-status">
+   <strong>Your Coach: ${esc(p.coach)}</strong><br>
+   Coach position from engine: ${esc(found?.position||p.coachPosition||'Not available')}<br>
+   Berth: ${esc(p.berthNumber||'Not available')} (${esc(p.berthCode||'')})
+  </div>`;
+ });
+
+ html+=`<div class="pnr-small">
+ Coach order is shown from the engine side as provided by the data source.
+ Actual platform alignment can change.
+ </div>`;
+
+ show('coachPosition',html);
+}
+
+async function refreshLive(){
+ if(!currentTicket){
+  showMessage('First search your PNR number.','error');
+  return;
+ }
+
+ showMessage('Refreshing live train information...','');
+ await loadLiveDetails();
+}
+
+document.getElementById('pnr').addEventListener('keydown',function(e){
+ if(e.key==='Enter')searchPNR();
+});
+
 // UNIT CONVERTER
 const unitData={
  length:{
@@ -544,6 +1000,7 @@ function convertUnit(){
 }
 
 updateUnits();
+updatePNRScreen();
 
 </script>
 </body>
