@@ -1,65 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MINI HUB</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif;text-align:center}
-header{color:#00d9ff;font-size:22px;font-weight:bold;padding:17px 5px 5px}
+body{
+ margin:0;background:#101820;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ color:#00d9ff;font-size:22px;font-weight:bold;
+ padding:17px 5px 5px;
+}
 .sub{color:#aaa;font-size:13px;margin-bottom:15px}
 .page{display:none;padding:10px}
 #home{display:block}
-.app{display:block;width:92%;margin:12px auto;padding:17px 8px;border:0;border-radius:9px;background:#263e52;color:white;font-size:17px;font-weight:bold}
+.app{
+ display:block;width:92%;margin:12px auto;padding:17px 8px;
+ border:0;border-radius:9px;background:#263e52;
+ color:white;font-size:17px;font-weight:bold;
+}
 .app:active{background:#087e9c}
-.back{width:92%;padding:12px;margin:12px auto;border:0;border-radius:7px;background:#087e9c;color:white;font-size:16px;font-weight:bold}
+.back{
+ width:92%;padding:12px;margin:12px auto;
+ border:0;border-radius:7px;background:#087e9c;
+ color:white;font-size:16px;font-weight:bold;
+}
 h3{color:#00d9ff}
-input,select,textarea{width:92%;padding:12px;margin:7px auto;border:1px solid #00d9ff;border-radius:6px;background:#263e52;color:white;font-size:15px}
-.action{width:92%;padding:12px;margin:7px auto;border:0;border-radius:6px;background:#087e9c;color:white;font-size:15px}
+input,select,textarea{
+ width:92%;padding:12px;margin:7px auto;
+ border:1px solid #00d9ff;border-radius:6px;
+ background:#263e52;color:white;font-size:15px;
+}
+.action{
+ width:92%;padding:12px;margin:7px auto;
+ border:0;border-radius:6px;background:#087e9c;
+ color:white;font-size:15px;
+}
 .info{font-size:13px;color:#bbb}
 footer{color:#888;font-size:12px;padding:15px}
 
 /* CALENDAR */
-.calhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
-.calhead button{background:#087e9c;color:white;border:0;padding:10px 14px;border-radius:6px;font-size:18px}
-.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calhead{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:12px 0;
+}
+.calhead button{
+ background:#087e9c;color:white;border:0;
+ padding:10px 14px;border-radius:6px;font-size:18px;
+}
+.calgrid{
+ display:grid;grid-template-columns:repeat(7,1fr);gap:3px;
+}
 .week{color:#00d9ff;font-size:12px;padding:7px 0}
-.day{background:#263e52;border-radius:5px;min-height:53px;padding:5px 1px;font-size:13px;overflow:hidden}
+.day{
+ background:#263e52;border-radius:5px;
+ min-height:53px;padding:5px 1px;
+ font-size:13px;overflow:hidden;
+}
 .day b{display:block;font-size:15px}
-.day small{display:block;font-size:9px;color:#b9d8e4;margin-top:4px}
+.day small{
+ display:block;font-size:9px;color:#b9d8e4;margin-top:4px;
+}
 .day.today{border:1px solid #00d9ff}
 .day.selected{background:#087e9c}
 .day.empty{background:transparent}
-.calinfo{background:#263e52;border-radius:9px;padding:12px;margin-top:12px;text-align:left;font-size:14px;line-height:1.8}
+.calinfo{
+ background:#263e52;border-radius:9px;
+ padding:12px;margin-top:12px;text-align:left;
+ font-size:14px;line-height:1.8;
+}
 .calinfo strong{color:#00d9ff}
 .festival{color:#ffcf70}
 
 /* UNIT CONVERTER */
-.converterbox{background:#263e52;border-radius:9px;padding:12px;margin:10px auto;width:96%}
+.converterbox{
+ background:#263e52;border-radius:9px;
+ padding:12px;margin:10px auto;width:96%;
+}
 .converterbox input,.converterbox select{width:100%}
-.convertresult{background:#182b3b;border-radius:8px;padding:18px;margin:12px 0;color:#00d9ff;font-size:23px;font-weight:bold;overflow-wrap:anywhere}
-
-/* PNR */
-.pnrbox{background:#263e52;border-radius:9px;padding:12px;margin:10px auto;width:96%;text-align:left}
-.pnrbox h3{text-align:center}
-.pnrbox input{width:100%}
-.pnrbutton{width:100%;padding:13px;margin:8px 0;border:0;border-radius:7px;background:#087e9c;color:white;font-size:16px;font-weight:bold}
-.pnrbutton:disabled{opacity:.5}
-.pnr-card{background:#182b3b;border-radius:8px;padding:12px;margin:12px 0;text-align:left;overflow-wrap:anywhere}
-.pnr-card h3{margin-top:4px}
-.pnr-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #354b60;font-size:13px}
-.pnr-item:last-child{border:0}
-.pnr-item span:first-child{color:#b9cce0}
-.pnr-item strong{text-align:right;overflow-wrap:anywhere}
-.pnr-passenger{background:#263e52;padding:10px;border-radius:8px;margin:9px 0}
-.pnr-status{padding:11px;border-radius:7px;background:#142b39;color:#77e7ff;margin-top:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.pnr-error{background:#3a1d25;color:#ffb6c1}
-.pnr-warn{background:#33291a;color:#ffd58a}
-.pnr-small{color:#91a6bd;font-size:12px;line-height:1.5;margin:12px 0}
+.convertresult{
+ background:#182b3b;border-radius:8px;
+ padding:18px;margin:12px 0;
+ color:#00d9ff;font-size:23px;font-weight:bold;
+ overflow-wrap:anywhere;
+}
 .hidden{display:none!important}
 </style>
 </head>
+
 <body>
 
 <header>MINI HUB</header>
@@ -70,7 +102,6 @@ footer{color:#888;font-size:12px;padding:15px}
 <button class="app" onclick="openPage('gmail')">✉ Gmail</button>
 <button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
 <button class="app" onclick="openCalendar()">📅 Calendar</button>
-<button class="app" onclick="openPage('pnrPage')">🚆 Train PNR Status</button>
 <button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
 <footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
 </div>
@@ -86,6 +117,7 @@ footer{color:#888;font-size:12px;padding:15px}
 <!-- TRANSLATOR -->
 <div id="translate" class="page">
 <h3>GOOGLE TRANSLATOR</h3>
+
 <select id="from">
 <option value="te">Telugu</option>
 <option value="en">English</option>
@@ -93,7 +125,9 @@ footer{color:#888;font-size:12px;padding:15px}
 <option value="kn">Kannada</option>
 <option value="ta">Tamil</option>
 </select>
+
 <button class="action" onclick="swapLang()">⇅ SWAP</button>
+
 <select id="to">
 <option value="en">English</option>
 <option value="te">Telugu</option>
@@ -101,6 +135,7 @@ footer{color:#888;font-size:12px;padding:15px}
 <option value="kn">Kannada</option>
 <option value="ta">Tamil</option>
 </select>
+
 <textarea id="source" rows="3" placeholder="Enter text..."></textarea>
 <button class="action" onclick="translateText()">TRANSLATE</button>
 <textarea id="result" rows="4" placeholder="Translation..." readonly></textarea>
@@ -111,69 +146,37 @@ footer{color:#888;font-size:12px;padding:15px}
 <!-- CALENDAR -->
 <div id="calendar" class="page">
 <h3>📅 CALENDAR</h3>
-<p class="info">వేగేశ్వరపురం, తాళ్లపూడి మండలం<br>తూర్పు గోదావరి, ఆంధ్రప్రదేశ్</p>
+
+<p class="info">
+వేగేశ్వరపురం, తాళ్లపూడి మండలం<br>
+తూర్పు గోదావరి, ఆంధ్రప్రదేశ్
+</p>
+
 <div class="calhead">
-<button onclick="changeMonth(-1)">❮</button>
-<b id="monthTitle">Calendar</b>
-<button onclick="changeMonth(1)">❯</button>
+ <button onclick="changeMonth(-1)">❮</button>
+ <b id="monthTitle">Calendar</b>
+ <button onclick="changeMonth(1)">❯</button>
 </div>
+
 <div class="calgrid" id="calendarGrid">
-<div class="week">ఆది</div><div class="week">సోమ</div>
-<div class="week">మంగళ</div><div class="week">బుధ</div>
-<div class="week">గురు</div><div class="week">శుక్ర</div>
-<div class="week">శని</div>
+ <div class="week">ఆది</div>
+ <div class="week">సోమ</div>
+ <div class="week">మంగళ</div>
+ <div class="week">బుధ</div>
+ <div class="week">గురు</div>
+ <div class="week">శుక్ర</div>
+ <div class="week">శని</div>
 </div>
+
 <div class="calinfo" id="panchangDetails">తేదీని ఎంచుకోండి.</div>
 <button class="action" onclick="loadCalendar()">🔄 REFRESH CALENDAR</button>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
-<!-- PNR PAGE -->
-<div id="pnrPage" class="page">
-<h3>🚆 TRAIN PNR STATUS</h3>
-
-<div id="apiKeyScreen" class="pnrbox">
-<h3>🔑 API KEY SETUP</h3>
-<p class="info">Enter your RailRadar API Key to activate PNR enquiry.</p>
-<input id="apiKeyInput" type="password" placeholder="Enter API Key" autocomplete="off">
-<button class="pnrbutton" onclick="saveAPIKey()">SAVE API KEY</button>
-<p id="keyMessage" class="info"></p>
-</div>
-
-<div id="pnrSearchScreen" class="pnrbox hidden">
-<h3>🎫 PNR STATUS</h3>
-<input id="pnrInput" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10 Digit PNR">
-<button class="pnrbutton" id="searchBtn" onclick="searchPNR()">SEARCH</button>
-<div id="message"></div>
-</div>
-
-<div id="results" class="hidden">
-<div class="pnr-card">
-<h3>🎫 TICKET DETAILS</h3>
-<div id="ticket"></div>
-</div>
-<div class="pnr-card">
-<h3>👥 PASSENGER DETAILS</h3>
-<div id="passengers"></div>
-</div>
-<div class="pnr-card">
-<h3>🚉 TRAIN RUNNING STATUS</h3>
-<div id="running"></div>
-</div>
-<div class="pnr-card">
-<h3>📍 PLATFORM & COACH POSITION</h3>
-<div id="coachPosition"></div>
-</div>
-<button class="pnrbutton" onclick="refreshLive()">REFRESH LIVE DETAILS</button>
-</div>
-
-<p class="pnr-small">Live train, platform and coach information depend on data availability. Please verify important journey details with official railway sources.</p>
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
 <!-- UNIT CONVERTER -->
 <div id="converter" class="page">
 <h3>🔄 UNIT CONVERTER</h3>
+
 <div class="converterbox">
 <select id="unitCategory" onchange="updateUnits()">
 <option value="length">Length / పొడవు</option>
@@ -181,6 +184,7 @@ footer{color:#888;font-size:12px;padding:15px}
 <option value="weight">Weight / బరువు</option>
 <option value="temperature">Temperature / ఉష్ణోగ్రత</option>
 </select>
+
 <input type="number" id="unitInput" placeholder="Enter value" oninput="convertUnit()">
 <select id="unitFrom" onchange="convertUnit()"></select>
 <p class="info">TO</p>
@@ -188,123 +192,217 @@ footer{color:#888;font-size:12px;padding:15px}
 <div class="convertresult" id="unitResult">Result</div>
 <p class="info">Enter a value and select units to convert.</p>
 </div>
+
 <button class="back" onclick="goHome()">BACK</button>
 </div>
 
 <script>
+
 // PAGE NAVIGATION
 function openPage(id){
- document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+ document.querySelectorAll('.page').forEach(p=>{
+  p.style.display='none';
+ });
  document.getElementById(id).style.display='block';
- if(id==='pnrPage') updatePNRScreen();
 }
-function goHome(){openPage('home')}
-function external(url){window.open(url,'_blank')}
+
+function goHome(){
+ openPage('home');
+}
+
+function external(url){
+ window.open(url,'_blank');
+}
 
 // TRANSLATOR
 function swapLang(){
  let f=document.getElementById('from');
  let t=document.getElementById('to');
- let old=f.value;f.value=t.value;t.value=old;
+ let old=f.value;
+ f.value=t.value;
+ t.value=old;
 }
+
 async function translateText(){
  let text=document.getElementById('source').value;
  let from=document.getElementById('from').value;
  let to=document.getElementById('to').value;
  let status=document.getElementById('status');
  let result=document.getElementById('result');
- if(!text.trim())return;
- status.innerText='Translating...';result.value='';
+
+ if(!text.trim()) return;
+
+ status.innerText='Translating...';
+ result.value='';
+
  try{
-  let url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to;
+  let url='https://api.mymemory.translated.net/get?q='+
+  encodeURIComponent(text)+'&langpair='+from+'|'+to;
+
   let response=await fetch(url);
   let data=await response.json();
+
   result.value=data.responseData.translatedText;
   status.innerText='Translation complete';
- }catch(e){status.innerText='Translation failed. Try again.'}
+
+ }catch(e){
+  status.innerText='Translation failed. Try again.';
+ }
 }
 
 // CALENDAR
 const CAL_LAT=17.11403;
 const CAL_LON=81.67141;
 const CAL_TZ='Asia/Kolkata';
-let calYear,calMonth,selectedDate='';
+
+let calYear;
+let calMonth;
+let selectedDate='';
 
 function todayIST(){
  return new Intl.DateTimeFormat('en-CA',{
-  timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'
+  timeZone:'Asia/Kolkata',
+  year:'numeric',month:'2-digit',day:'2-digit'
  }).format(new Date());
 }
+
 function openCalendar(){
  openPage('calendar');
+
  if(!calYear){
   let today=todayIST().split('-');
-  calYear=Number(today[0]);calMonth=Number(today[1])-1;
+  calYear=Number(today[0]);
+  calMonth=Number(today[1])-1;
   selectedDate=todayIST();
  }
+
  loadCalendar();
 }
+
 function changeMonth(n){
  calMonth+=n;
- if(calMonth<0){calMonth=11;calYear--}
- if(calMonth>11){calMonth=0;calYear++}
+
+ if(calMonth<0){
+  calMonth=11;
+  calYear--;
+ }
+ if(calMonth>11){
+  calMonth=0;
+  calYear++;
+ }
+
  loadCalendar();
 }
+
 async function loadCalendar(){
  let grid=document.getElementById('calendarGrid');
  let details=document.getElementById('panchangDetails');
+
  grid.innerHTML=`
- <div class="week">ఆది</div><div class="week">సోమ</div>
- <div class="week">మంగళ</div><div class="week">బుధ</div>
- <div class="week">గురు</div><div class="week">శుక్ర</div>
+ <div class="week">ఆది</div>
+ <div class="week">సోమ</div>
+ <div class="week">మంగళ</div>
+ <div class="week">బుధ</div>
+ <div class="week">గురు</div>
+ <div class="week">శుక్ర</div>
  <div class="week">శని</div>`;
- document.getElementById('monthTitle').innerText=calYear+' / '+String(calMonth+1).padStart(2,'0');
+
+ document.getElementById('monthTitle').innerText=
+  calYear+' / '+String(calMonth+1).padStart(2,'0');
+
  details.innerText='క్యాలెండర్ లోడ్ అవుతోంది...';
+
  try{
-  let url='https://telugupanchangam.app/api/panchangam/month?year='+calYear+'&month='+(calMonth+1)+'&lat='+CAL_LAT+'&lng='+CAL_LON+'&tz='+CAL_TZ+'&lang=te';
+  let url='https://telugupanchangam.app/api/panchangam/month?year='+
+  calYear+'&month='+(calMonth+1)+
+  '&lat='+CAL_LAT+'&lng='+CAL_LON+
+  '&tz='+CAL_TZ+'&lang=te';
+
   let response=await fetch(url);
-  if(!response.ok)throw new Error('Calendar API error');
+  if(!response.ok) throw new Error('Calendar API error');
+
   let result=await response.json();
   let data=result.data;
-  if(data.monthName&&data.monthName.te){
-   document.getElementById('monthTitle').innerText=data.monthName.te+' - '+calYear;
+
+  if(data.monthName && data.monthName.te){
+   document.getElementById('monthTitle').innerText=
+    data.monthName.te+' - '+calYear;
   }
+
   let firstDay=new Date(calYear,calMonth,1).getDay();
+
   for(let i=0;i<firstDay;i++){
-   let empty=document.createElement('div');empty.className='day empty';grid.appendChild(empty);
+   let empty=document.createElement('div');
+   empty.className='day empty';
+   grid.appendChild(empty);
   }
+
   data.days.forEach(day=>{
-   let cell=document.createElement('div');cell.className='day';
-   if(day.date===todayIST())cell.classList.add('today');
-   if(day.date===selectedDate)cell.classList.add('selected');
-   cell.innerHTML=`<b>${day.gregorianDay}</b><small>${day.tithi?.te||''}</small>`;
-   if(day.festivals&&day.festivals.length)cell.innerHTML+=`<small style="color:#ffcf70">★</small>`;
+   let cell=document.createElement('div');
+   cell.className='day';
+
+   if(day.date===todayIST()) cell.classList.add('today');
+   if(day.date===selectedDate) cell.classList.add('selected');
+
+   cell.innerHTML=`
+    <b>${day.gregorianDay}</b>
+    <small>${day.tithi?.te||''}</small>`;
+
+   if(day.festivals && day.festivals.length){
+    cell.innerHTML+=`<small style="color:#ffcf70">★</small>`;
+   }
+
    cell.onclick=()=>{
-    selectedDate=day.date;loadCalendar();loadPanchang(day.date);
+    selectedDate=day.date;
+    loadCalendar();
+    loadPanchang(day.date);
    };
+
    grid.appendChild(cell);
   });
+
   loadPanchang(selectedDate||todayIST());
+
  }catch(e){
   details.innerText='క్యాలెండర్ లోడ్ కాలేదు. ఇంటర్నెట్ చెక్ చేసి Refresh చేయండి.';
  }
 }
+
 async function loadPanchang(date){
  let details=document.getElementById('panchangDetails');
  details.innerHTML='పంచాంగం లోడ్ అవుతోంది...';
+
  try{
-  let url='https://telugupanchangam.app/api/panchangam?date='+date+'&lat='+CAL_LAT+'&lng='+CAL_LON+'&tz='+CAL_TZ+'&lang=te';
+  let url='https://telugupanchangam.app/api/panchangam?date='+
+  date+'&lat='+CAL_LAT+'&lng='+CAL_LON+
+  '&tz='+CAL_TZ+'&lang=te';
+
   let response=await fetch(url);
-  if(!response.ok)throw new Error('Panchang API error');
-  let result=await response.json();let p=result.data;
+  if(!response.ok) throw new Error('Panchang API error');
+
+  let result=await response.json();
+  let p=result.data;
+
   function time(value){
-   if(!value)return '--';
-   return new Date(value).toLocaleTimeString('en-IN',{timeZone:CAL_TZ,hour:'2-digit',minute:'2-digit'});
+   if(!value) return '--';
+   return new Date(value).toLocaleTimeString('en-IN',{
+    timeZone:CAL_TZ,hour:'2-digit',minute:'2-digit'
+   });
   }
-  let festivals=p.festivals&&p.festivals.length?p.festivals.map(f=>f.te).join(', '):'ప్రత్యేక పండుగ లేదు';
+
+  let festivals='';
+  if(p.festivals && p.festivals.length){
+   festivals=p.festivals.map(f=>f.te).join(', ');
+  }else{
+   festivals='ప్రత్యేక పండుగ లేదు';
+  }
+
   details.innerHTML=`
-   <div style="text-align:center;color:#00d9ff;font-weight:bold">${date}</div>
+   <div style="text-align:center;color:#00d9ff;font-weight:bold">
+    ${date}
+   </div>
    <hr style="border-color:#426174">
+
    <strong>సంవత్సరం:</strong> ${p.samvatsaram?.te||'--'}<br>
    <strong>మాసం:</strong> ${p.masa?.te||'--'}<br>
    <strong>పక్షం:</strong> ${p.paksha?.te||'--'}<br>
@@ -315,300 +413,138 @@ async function loadPanchang(date){
    <strong>వారం:</strong> ${p.vara?.te||'--'}<br>
    <strong>ఋతువు:</strong> ${p.ritu?.te||'--'}<br>
    <strong>ఆయనం:</strong> ${p.ayana?.te||'--'}<br>
+
    <hr style="border-color:#426174">
+
    <strong>సూర్యోదయం:</strong> ${time(p.sunrise)}<br>
    <strong>సూర్యాస్తమయం:</strong> ${time(p.sunset)}<br>
    <strong>చంద్రోదయం:</strong> ${time(p.moonrise)}<br>
    <strong>చంద్రాస్తమయం:</strong> ${time(p.moonset)}<br>
+
    <hr style="border-color:#426174">
-   <strong>రాహుకాలం:</strong> ${time(p.rahukalam?.start)} - ${time(p.rahukalam?.end)}<br>
-   <strong>యమగండం:</strong> ${time(p.yamagandam?.start)} - ${time(p.yamagandam?.end)}<br>
-   <strong>గుళికకాలం:</strong> ${time(p.gulikaKalam?.start)} - ${time(p.gulikaKalam?.end)}<br>
+
+   <strong>రాహుకాలం:</strong>
+   ${time(p.rahukalam?.start)} - ${time(p.rahukalam?.end)}<br>
+
+   <strong>యమగండం:</strong>
+   ${time(p.yamagandam?.start)} - ${time(p.yamagandam?.end)}<br>
+
+   <strong>గుళికకాలం:</strong>
+   ${time(p.gulikaKalam?.start)} - ${time(p.gulikaKalam?.end)}<br>
+
    <hr style="border-color:#426174">
-   <strong>పండుగలు:</strong> <span class="festival">${festivals}</span>`;
+
+   <strong>పండుగలు:</strong>
+   <span class="festival">${festivals}</span>
+  `;
+
  }catch(e){
   details.innerText='ఈ తేదీ పంచాంగం పొందలేకపోయాం. మళ్ళీ ప్రయత్నించండి.';
  }
 }
 
-// PNR API
-const RAIL_API='https://api.railradar.in';
-let currentTicket=null;
-let currentPNR='';
-
-function updatePNRScreen(){
- const key=localStorage.getItem('railradar_key');
- if(key){
-  document.getElementById('apiKeyScreen').classList.add('hidden');
-  document.getElementById('pnrSearchScreen').classList.remove('hidden');
- }else{
-  document.getElementById('apiKeyScreen').classList.remove('hidden');
-  document.getElementById('pnrSearchScreen').classList.add('hidden');
- }
-}
-function saveAPIKey(){
- const key=document.getElementById('apiKeyInput').value.trim();
- const msg=document.getElementById('keyMessage');
- if(!key){msg.innerText='Please enter your API Key.';return}
- localStorage.setItem('railradar_key',key);
- document.getElementById('apiKeyInput').value='';
- msg.innerText='API Key saved successfully.';
- updatePNRScreen();
-}
-function showMessage(text,type){
- const box=document.getElementById('message');
- box.className='pnr-status '+(type==='error'?'pnr-error':type==='warn'?'pnr-warn':'');
- box.textContent=text;
-}
-function esc(value){
- return String(value??'Not available').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-function item(label,value){
- return `<div class="pnr-item"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
-}
-function show(id,html){document.getElementById(id).innerHTML=html}
-
-async function apiGet(path){
- const key=localStorage.getItem('railradar_key');
- if(!key)throw new Error('API Key not found. Please enter your API Key again.');
- const response=await fetch(RAIL_API+path,{
-  method:'GET',
-  headers:{'Authorization':'Bearer '+key,'Accept':'application/json'}
- });
- let json;
- try{json=await response.json()}
- catch(e){throw new Error('Invalid response from API.')}
- if(!response.ok||json.success===false){
-  throw new Error(json.error?.message||json.message||('API error: '+response.status));
- }
- return json.data??json;
-}
-function formatDate(value){
- if(!value)return 'Not available';
- const d=new Date(value+'T00:00:00');
- return isNaN(d)?value:d.toLocaleDateString('en-IN');
-}
-function formatTime(value){
- if(!value)return 'Not available';
- const d=new Date(value);
- if(!isNaN(d)){
-  return d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
- }
- return value;
-}
-function showPNR(data){
- const train=data.train||{};
- const journey=data.journey||{};
- const chart=data.charting||{};
- const passengers=Array.isArray(data.passengers)?data.passengers:[];
- show('ticket',
-  item('PNR Number',data.pnrNumber)+
-  item('Train Number',train.number)+
-  item('Train Name',train.name)+
-  item('From',train.source?.name+' ('+(train.source?.code||'-')+')')+
-  item('To',train.destination?.name+' ('+(train.destination?.code||'-')+')')+
-  item('Boarding Station',train.boardingPoint?.name+' ('+(train.boardingPoint?.code||'-')+')')+
-  item('Journey Date',formatDate(journey.date))+
-  item('Class',journey.class)+
-  item('Quota',journey.quota)+
-  item('Chart Status',chart.status||(chart.isPrepared?'Prepared':'Not available'))
- );
- if(!passengers.length){
-  show('passengers','Passenger details are not available.');
- }else{
-  show('passengers',passengers.map(p=>`
-   <div class="pnr-passenger">
-   <strong>Passenger ${esc(p.passengerNumber)}</strong>
-   ${item('Booking Status',p.bookingStatus)}
-   ${item('Current Status',p.currentStatus)}
-   ${item('Coach',p.coach)}
-   ${item('Berth Number',p.berthNumber)}
-   ${item('Berth Type',p.berthCode)}
-   </div>`).join(''));
- }
- return {train,journey,passengers};
-}
-
-async function searchPNR(){
- const pnr=document.getElementById('pnrInput').value.trim();
- if(!/^\d{10}$/.test(pnr)){
-  showMessage('Please enter a valid 10-digit PNR number.','error');
-  return;
- }
- const btn=document.getElementById('searchBtn');
- btn.disabled=true;
- btn.textContent='PLEASE WAIT...';
- document.getElementById('results').classList.add('hidden');
- showMessage('Getting ticket details...','');
- try{
-  const data=await apiGet('/v1/pnr/'+encodeURIComponent(pnr));
-  currentPNR=pnr;
-  currentTicket=showPNR(data);
-  document.getElementById('results').classList.remove('hidden');
-  showMessage('PNR details loaded. Getting live train information...','');
-  await loadLiveDetails();
- }catch(error){
-  showMessage(error.message,'error');
- }finally{
-  btn.disabled=false;
-  btn.textContent='SEARCH';
- }
-}
-
-async function loadLiveDetails(){
- if(!currentTicket)return;
- const train=currentTicket.train;
- const journey=currentTicket.journey;
- const number=train.number;
- const station=train.boardingPoint?.code;
- const date=journey.date;
- if(!number){
-  show('running','Train number is not available in this PNR.');
-  show('coachPosition','Coach position cannot be checked.');
-  return;
- }
- const livePath='/v1/trains/'+encodeURIComponent(number)+'/live'+(date?'?date='+encodeURIComponent(date):'');
- const tasks=[
-  apiGet(livePath),
-  station?apiGet('/v1/trains/'+encodeURIComponent(number)+'/coaches/'+encodeURIComponent(station)):Promise.reject(new Error('Boarding station code unavailable'))
- ];
- const [liveResult,coachResult]=await Promise.allSettled(tasks);
- if(liveResult.status==='fulfilled'){
-  showLive(liveResult.value,station);
- }else{
-  show('running',`<div class="pnr-status pnr-warn">${esc(liveResult.reason.message)}</div>`);
- }
- if(coachResult.status==='fulfilled'){
-  showCoach(coachResult.value);
- }else{
-  show('coachPosition',`<div class="pnr-status pnr-warn">${esc(coachResult.reason.message)}</div>`);
- }
- showMessage('Ticket enquiry completed. Check the latest information below.','success');
-}
-
-function showLive(data,stationCode){
- const route=Array.isArray(data.route)?data.route:[];
- const stop=route.find(s=>String(s.stationCode||'').toUpperCase()===String(stationCode||'').toUpperCase());
- const current=data.currentLocation||{};
- const next=data.nextHalt||{};
- let arrival='Not available';
- let departure='Not available';
- let platform=stop?.platform||'Not available';
- if(stop){
-  arrival=formatTime(stop.actualArrival||stop.estimatedArrival||stop.expectedArrival||stop.scheduledArrival);
-  departure=formatTime(stop.actualDeparture||stop.estimatedDeparture||stop.expectedDeparture||stop.scheduledDeparture);
-  if(stop.delayArrival&&stop.scheduledArrival&&!stop.actualArrival){
-   arrival='Scheduled '+formatTime(stop.scheduledArrival)+' (delay '+stop.delayArrival+' min)';
-  }
- }
- show('running',
-  item('Train Status',data.status)+
-  item('Current Location',current.stationName||current.stationCode)+
-  item('Delay',data.delayMinutes!=null?data.delayMinutes+' minutes':'Not available')+
-  item('Next Station',next.stationName||next.stationCode)+
-  item('Boarding Station Arrival',arrival)+
-  item('Boarding Station Departure',departure)+
-  item('Platform (Live)',platform)+
-  item('Last Updated',data.lastUpdatedAt?new Date(data.lastUpdatedAt).toLocaleString('en-IN'):'Not available')
- );
-}
-
-function showCoach(data){
- const station=data.station||{};
- const passengers=currentTicket?.passengers||[];
- const coachList=Array.isArray(data.rake)?data.rake:[];
- let html=
-  item('Station',station.name||station.code)+
-  item('Platform Number',station.platform||'Not available')+
-  item('Total Coaches',data.totalCoaches)+
-  item('Coach Order',data.formation||'Not available');
- passengers.forEach(p=>{
-  if(!p.coach)return;
-  const found=coachList.find(c=>String(c.code||'').toUpperCase()===String(p.coach).toUpperCase());
-  html+=`<div class="pnr-status">
-  <strong>Your Coach: ${esc(p.coach)}</strong><br>
-  Coach position from engine: ${esc(found?.position||p.coachPosition||'Not available')}<br>
-  Berth: ${esc(p.berthNumber||'Not available')} (${esc(p.berthCode||'')})
-  </div>`;
- });
- html+=`<div class="pnr-small">Coach order is shown from the engine side as provided by the data source. Actual platform alignment can change.</div>`;
- show('coachPosition',html);
-}
-
-async function refreshLive(){
- if(!currentTicket){
-  showMessage('First search your PNR number.','error');
-  return;
- }
- showMessage('Refreshing live train information...','');
- await loadLiveDetails();
-}
-
-// ENTER KEY SUPPORT
-document.getElementById('pnrInput').addEventListener('keydown',function(e){
- if(e.key==='Enter')searchPNR();
-});
-
 // UNIT CONVERTER
 const unitData={
  length:{
-  'Millimeter':0.001,'Centimeter':0.01,'Meter':1,'Kilometer':1000,
-  'Inch':0.0254,'Feet':0.3048,'Yard':0.9144,'Mile':1609.344
+  'Millimeter':0.001,
+  'Centimeter':0.01,
+  'Meter':1,
+  'Kilometer':1000,
+  'Inch':0.0254,
+  'Feet':0.3048,
+  'Yard':0.9144,
+  'Mile':1609.344
  },
  area:{
-  'Square Feet':1,'Square Yard':9,'Cent':435.6,'Guntha':1089,
-  'Acre':43560,'Hectare':107639.104,'Square Meter':10.7639,
+  'Square Feet':1,
+  'Square Yard':9,
+  'Cent':435.6,
+  'Guntha':1089,
+  'Acre':43560,
+  'Hectare':107639.104,
+  'Square Meter':10.7639,
   'Bigha (approx.)':27000
  },
  weight:{
-  'Milligram':0.000001,'Gram':0.001,'Kilogram':1,'Quintal':100,
-  'Ton':1000,'Pound':0.453592,'Ounce':0.0283495
+  'Milligram':0.000001,
+  'Gram':0.001,
+  'Kilogram':1,
+  'Quintal':100,
+  'Ton':1000,
+  'Pound':0.453592,
+  'Ounce':0.0283495
  }
 };
+
 function updateUnits(){
  let category=document.getElementById('unitCategory').value;
  let from=document.getElementById('unitFrom');
  let to=document.getElementById('unitTo');
- from.innerHTML='';to.innerHTML='';
+
+ from.innerHTML='';
+ to.innerHTML='';
+
  if(category==='temperature'){
   ['Celsius','Fahrenheit','Kelvin'].forEach(unit=>{
-   from.add(new Option(unit,unit));to.add(new Option(unit,unit));
+   from.add(new Option(unit,unit));
+   to.add(new Option(unit,unit));
   });
  }else{
   Object.keys(unitData[category]).forEach(unit=>{
-   from.add(new Option(unit,unit));to.add(new Option(unit,unit));
+   from.add(new Option(unit,unit));
+   to.add(new Option(unit,unit));
   });
  }
- if(category==='length'){from.value='Feet';to.value='Meter'}
- if(category==='area'){from.value='Cent';to.value='Acre'}
- if(category==='weight'){from.value='Kilogram';to.value='Gram'}
+
+ if(category==='length'){
+  from.value='Feet';to.value='Meter';
+ }
+ if(category==='area'){
+  from.value='Cent';to.value='Acre';
+ }
+ if(category==='weight'){
+  from.value='Kilogram';to.value='Gram';
+ }
+
  convertUnit();
 }
+
 function convertTemperature(value,from,to){
  let c=value;
- if(from==='Fahrenheit')c=(value-32)*5/9;
- if(from==='Kelvin')c=value-273.15;
- if(to==='Celsius')return c;
- if(to==='Fahrenheit')return c*9/5+32;
- if(to==='Kelvin')return c+273.15;
+
+ if(from==='Fahrenheit') c=(value-32)*5/9;
+ if(from==='Kelvin') c=value-273.15;
+
+ if(to==='Celsius') return c;
+ if(to==='Fahrenheit') return (c*9/5)+32;
+ if(to==='Kelvin') return c+273.15;
 }
+
 function convertUnit(){
  let category=document.getElementById('unitCategory').value;
  let value=parseFloat(document.getElementById('unitInput').value);
  let from=document.getElementById('unitFrom').value;
  let to=document.getElementById('unitTo').value;
  let result=document.getElementById('unitResult');
- if(!Number.isFinite(value)){result.innerText='Result';return}
+
+ if(!Number.isFinite(value)){
+  result.innerText='Result';
+  return;
+ }
+
  let answer;
- if(category==='temperature')answer=convertTemperature(value,from,to);
- else answer=value*unitData[category][from]/unitData[category][to];
+
+ if(category==='temperature'){
+  answer=convertTemperature(value,from,to);
+ }else{
+  answer=value*unitData[category][from]/unitData[category][to];
+ }
+
  result.innerText=Number(answer.toFixed(6)).toLocaleString('en-IN');
 }
 
 updateUnits();
-updatePNRScreen();
+
 </script>
 </body>
 </html>
