@@ -93,71 +93,41 @@ footer{color:#888;font-size:12px;padding:15px}
 }
 .hidden{display:none!important}
 
-/* QR SCANNER */
+/* SIMPLE QR SCANNER */
 #qrReader{
  width:100%;max-width:360px;
- margin:12px auto;
+ margin:15px auto;
  border:2px solid #087e9c;
  border-radius:9px;
  overflow:hidden;
  background:#263e52;
 }
-#qrReader video{
- border-radius:7px;
+.qrScanButton{
+ width:92%;padding:18px 8px;margin:15px auto;
+ border:0;border-radius:8px;
+ background:#087e9c;color:white;
+ font-size:20px;font-weight:bold;
 }
 .qrStatus{
- color:#00d9ff;
- font-size:16px;
- margin:14px 5px;
- line-height:1.5;
+ color:#00d9ff;font-size:17px;
+ margin:14px 5px;line-height:1.5;
 }
 .qrResult{
- display:none;
- background:#263e52;
+ display:none;background:#263e52;
  border:1px solid #087e9c;
- border-radius:9px;
- padding:15px 12px;
- margin:15px auto;
- width:96%;
+ border-radius:9px;padding:15px 12px;
+ margin:15px auto;width:96%;
  text-align:left;
 }
 .qrResult h3{
- text-align:center;
- font-size:21px;
+ text-align:center;font-size:21px;
  margin:5px 0 15px;
 }
-.qrType{
- color:#00d9ff;
- font-size:17px;
- font-weight:bold;
- margin-bottom:10px;
-}
 .qrDetails{
- background:#182b3b;
- border-radius:7px;
- padding:13px;
- font-size:18px;
- line-height:1.6;
- overflow-wrap:anywhere;
- white-space:pre-wrap;
- user-select:text;
-}
-.qrAction{
- width:100%;
- padding:14px 8px;
- margin:8px auto;
- border:0;
- border-radius:7px;
- background:#087e9c;
- color:white;
- font-size:17px;
- font-weight:bold;
-}
-.qrSecondary{
- background:#354c5d;
-}
-#qrFile{
- display:none;
+ background:#182b3b;border-radius:7px;
+ padding:14px;font-size:19px;
+ line-height:1.6;overflow-wrap:anywhere;
+ white-space:pre-wrap;user-select:text;
 }
 </style>
 </head>
@@ -270,53 +240,19 @@ footer{color:#888;font-size:12px;padding:15px}
 <!-- SCANNER -->
 <div id="scanner" class="page">
 
-<h3>▦ SCANNER</h3>
+<h3>QR SCANNER</h3>
 
-<p class="info">
-Place QR Code inside the camera frame
-</p>
-
-<div id="qrReader"></div>
-
-<p id="qrStatus" class="qrStatus">
-Ready to Scan
-</p>
-
-<button class="action" onclick="startQRScanner()">
-START SCANNING
+<button class="qrScanButton" id="scanButton" onclick="startQRScanner()">
+SCAN QR
 </button>
 
-<button class="action" onclick="stopQRScanner()">
-STOP CAMERA
-</button>
+<div id="qrReader" style="display:none"></div>
 
-<button class="action" onclick="document.getElementById('qrFile').click()">
-SCAN QR FROM IMAGE
-</button>
-
-<input type="file" id="qrFile" accept="image/*">
+<p id="qrStatus" class="qrStatus"></p>
 
 <div id="qrResult" class="qrResult">
-
 <h3>SCAN DETAILS</h3>
-
-<div class="qrType" id="qrType"></div>
-
 <div class="qrDetails" id="qrDetails"></div>
-
-<button class="qrAction" onclick="copyQRDetails()">
-COPY DETAILS
-</button>
-
-<button class="qrAction" id="qrOpenButton"
-style="display:none" onclick="openQRWebsite()">
-OPEN WEBSITE
-</button>
-
-<button class="qrAction qrSecondary" onclick="clearQRResult()">
-CLEAR RESULT
-</button>
-
 </div>
 
 <button class="back" onclick="closeScanner()">BACK</button>
@@ -674,22 +610,19 @@ function convertUnit(){
 // QR SCANNER
 let qrScanner=null;
 let qrScanning=false;
-let qrRawResult='';
-let qrWebsite='';
 
 function openScanner(){
  openPage('scanner');
- document.getElementById('qrStatus').innerText='Ready to Scan';
-}
-
-function closeScanner(){
- stopQRScanner();
- openPage('home');
+ document.getElementById('qrReader').style.display='none';
+ document.getElementById('scanButton').style.display='block';
+ document.getElementById('qrResult').style.display='none';
+ document.getElementById('qrStatus').innerText='';
 }
 
 async function startQRScanner(){
 
  let status=document.getElementById('qrStatus');
+ let reader=document.getElementById('qrReader');
 
  if(qrScanning) return;
 
@@ -698,8 +631,9 @@ async function startQRScanner(){
   return;
  }
 
- document.getElementById('qrResult').style.display='none';
- status.innerText='Starting Camera...';
+ document.getElementById('scanButton').style.display='none';
+ reader.style.display='block';
+ status.innerText='Opening Camera...';
 
  try{
 
@@ -723,13 +657,14 @@ async function startQRScanner(){
   );
 
   qrScanning=true;
-  status.innerText='Camera Active - Scan QR Code';
+  status.innerText='Scan QR Code';
 
  }catch(error){
 
   qrScanning=false;
-  status.innerText=
-  'Camera unavailable. Allow Camera Permission or use Image Scan.';
+  reader.style.display='none';
+  document.getElementById('scanButton').style.display='block';
+  status.innerText='Camera permission required. Please allow camera access.';
 
  }
 }
@@ -751,122 +686,17 @@ async function showQRResult(text){
   await stopQRScanner();
  }
 
- qrRawResult=text;
- qrWebsite='';
+ document.getElementById('qrReader').style.display='none';
+ document.getElementById('scanButton').style.display='none';
 
- let type='TEXT / INFORMATION';
-
- if(/^https?:\/\//i.test(text)){
-  type='WEBSITE URL';
-  qrWebsite=text;
- }else if(/^WIFI:/i.test(text)){
-  type='WI-FI NETWORK DETAILS';
- }else if(/^BEGIN:VCARD/i.test(text)){
-  type='CONTACT DETAILS';
- }else if(/^mailto:/i.test(text)){
-  type='EMAIL ADDRESS';
- }else if(/^tel:/i.test(text)){
-  type='PHONE NUMBER';
- }else if(/^SMSTO:/i.test(text)){
-  type='SMS DETAILS';
- }
-
- document.getElementById('qrType').innerText=type;
  document.getElementById('qrDetails').textContent=text;
  document.getElementById('qrResult').style.display='block';
-
- document.getElementById('qrOpenButton').style.display=
-  qrWebsite?'block':'none';
-
- document.getElementById('qrStatus').innerText='QR Code Scanned Successfully';
-
- document.getElementById('qrResult').scrollIntoView({
-  behavior:'smooth',block:'start'
- });
+ document.getElementById('qrStatus').innerText='QR SCANNED SUCCESSFULLY';
 }
 
-document.getElementById('qrFile').addEventListener('change',
- async function(event){
-
-  let file=event.target.files[0];
-  if(!file) return;
-
-  let status=document.getElementById('qrStatus');
-
-  try{
-
-   if(qrScanning) await stopQRScanner();
-
-   if(!window.Html5Qrcode){
-    throw new Error('Scanner library unavailable');
-   }
-
-   if(!qrScanner){
-    qrScanner=new Html5Qrcode('qrReader');
-   }
-
-   status.innerText='Reading QR Image...';
-
-   let text=await qrScanner.scanFile(file,true);
-
-   showQRResult(text);
-
-  }catch(error){
-
-   status.innerText='QR Code not found. Try another image.';
-
-  }
-
-  event.target.value='';
-
-});
-
-function copyQRDetails(){
-
- if(!qrRawResult) return;
-
- if(navigator.clipboard && window.isSecureContext){
-
-  navigator.clipboard.writeText(qrRawResult)
-  .then(()=>{
-   document.getElementById('qrStatus').innerText='Details Copied';
-  })
-  .catch(()=>{
-   document.getElementById('qrStatus').innerText='Copy not supported';
-  });
-
- }else{
-
-  let temp=document.createElement('textarea');
-  temp.value=qrRawResult;
-  document.body.appendChild(temp);
-  temp.select();
-
-  try{
-   document.execCommand('copy');
-   document.getElementById('qrStatus').innerText='Details Copied';
-  }catch(error){
-   document.getElementById('qrStatus').innerText='Copy not supported';
-  }
-
-  document.body.removeChild(temp);
- }
-}
-
-function openQRWebsite(){
-
- if(qrWebsite){
-  window.open(qrWebsite,'_blank');
- }
-}
-
-function clearQRResult(){
-
- qrRawResult='';
- qrWebsite='';
-
- document.getElementById('qrResult').style.display='none';
- document.getElementById('qrStatus').innerText='Ready to Scan';
+async function closeScanner(){
+ await stopQRScanner();
+ openPage('home');
 }
 
 updateUnits();
