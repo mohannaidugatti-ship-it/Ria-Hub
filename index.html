@@ -39,6 +39,32 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 .langrow{display:flex;gap:7px;align-items:center;margin-top:5px}
 .langrow select{min-width:0;flex:1;font-size:14px;padding:11px 5px}
 .langrow button{width:42px;flex-shrink:0;padding:10px 4px;margin:6px 0}
+
+/* TELUGU CALENDAR */
+.cal-location{text-align:center;color:#9eb7c8;font-size:12px;margin:-8px 0 13px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
+.cal-nav button{background:#087e9c;color:white;border:0;border-radius:6px;padding:10px 13px;font-size:17px}
+#monthTitle{color:#00d9ff;font-weight:bold;font-size:18px;text-align:center;flex:1}
+.cal-today{width:100%;padding:9px;background:#34495e;color:white;border:0;border-radius:6px;font-size:14px;margin-bottom:10px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.weekday{text-align:center;color:#00d9ff;font-size:12px;padding:7px 0;font-weight:bold}
+.day-cell{min-height:58px;padding:4px 1px;background:#263e52;border:1px solid #40586b;border-radius:5px;text-align:center;color:white;overflow:hidden}
+.day-cell .gday{font-size:15px;font-weight:bold;display:block;margin-bottom:4px}
+.day-cell .tithi{font-size:9px;color:#c4d7e4;display:block;line-height:1.2;overflow-wrap:anywhere}
+.day-cell.selected{border:2px solid #00d9ff;background:#07536a}
+.day-cell.today{box-shadow:inset 0 0 0 1px #e5b94c}
+.day-cell.festival .gday{color:#ffd36a}
+.day-cell:active{background:#087e9c}
+.empty-day{min-height:58px}
+.cal-status{text-align:center;color:#9eb7c8;font-size:12px;margin:12px 0}
+.panchang-box{background:#263e52;border-radius:7px;padding:12px;margin-top:15px}
+.panchang-title{text-align:center;color:#00d9ff;font-weight:bold;font-size:18px;margin:5px 0 12px}
+.panchang-date{text-align:center;color:#ffd36a;font-size:14px;margin-bottom:12px}
+.p-row{display:flex;justify-content:space-between;gap:8px;padding:9px 2px;border-bottom:1px solid #40586b;font-size:13px}
+.p-row:last-child{border-bottom:0}
+.p-label{color:#9eb7c8;flex:0 0 42%}
+.p-value{text-align:right;flex:1;overflow-wrap:anywhere}
+.festival-box{color:#ffd36a;text-align:center;font-size:13px;margin-top:10px;line-height:1.6}
 </style>
 </head>
 
@@ -49,7 +75,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 
 <div class="container">
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 <div id="home" class="page active">
 
 <button class="app" onclick="external('https://mail.google.com/mail/u/0/')">
@@ -64,7 +90,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 <span class="ico">🏏</span> CRICKET SCORE <span class="arrow">›</span>
 </button>
 
-<button class="app" onclick="external('https://www.drikpanchang.com/telugu/panchangam/telugu-panchangam.html')">
+<button class="app" onclick="openCalendar()">
 <span class="ico">📅</span> TELUGU CALENDAR <span class="arrow">›</span>
 </button>
 
@@ -81,10 +107,9 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </button>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
-
 </div>
 
-<!-- TRANSLATOR PAGE -->
+<!-- TRANSLATOR -->
 <div id="translator" class="page">
 
 <h2>RIA TRANSLATOR</h2>
@@ -95,7 +120,6 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </div>
 
 <div class="langrow">
-
 <select id="sourceLang">
 <option value="te">TELUGU</option>
 <option value="en">ENGLISH</option>
@@ -113,7 +137,6 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 <option value="kn">KANNADA</option>
 <option value="ta">TAMIL</option>
 </select>
-
 </div>
 
 <button class="action secondary" onclick="clearTranslator()">CLEAR</button>
@@ -121,13 +144,40 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 <div class="note">Translation appears in the same text box.</div>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
-
-<!-- BACK AT BOTTOM -->
 <button class="back" onclick="showPage('home')">‹ BACK</button>
-
 </div>
 
-<!-- UNIT CONVERTER PAGE -->
+<!-- TELUGU CALENDAR -->
+<div id="calendar" class="page">
+
+<h2>తెలుగు క్యాలెండర్</h2>
+
+<div class="cal-location">
+వేగేశ్వరపురం • తాళ్లపూడి • తూర్పుగోదావరి
+</div>
+
+<div class="cal-nav">
+<button onclick="changeMonth(-1)">‹</button>
+<div id="monthTitle">క్యాలెండర్</div>
+<button onclick="changeMonth(1)">›</button>
+</div>
+
+<button class="cal-today" onclick="goToday()">ఈ రోజు</button>
+
+<div class="calendar-grid" id="calendarGrid"></div>
+
+<div id="calStatus" class="cal-status">క్యాలెండర్ లోడ్ అవుతోంది...</div>
+
+<div id="panchangDetails" class="panchang-box">
+<div class="panchang-title">రోజువారీ పంచాంగం</div>
+<div class="cal-status">తేదీని ఎంచుకోండి</div>
+</div>
+
+<div class="footer">Presented by Ria <span class="heart">♥</span></div>
+<button class="back" onclick="showPage('home')">‹ BACK</button>
+</div>
+
+<!-- UNIT CONVERTER -->
 <div id="converter" class="page">
 
 <h2>UNIT CONVERTER</h2>
@@ -139,22 +189,17 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </select>
 
 <input type="number" id="amount" placeholder="Enter value">
-
 <select id="fromUnit"></select>
 <select id="toUnit"></select>
 
 <button class="action" onclick="convert()">CONVERT</button>
-
 <div id="answer" class="result" style="display:none"></div>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
-
-<!-- BACK AT BOTTOM -->
 <button class="back" onclick="showPage('home')">‹ BACK</button>
-
 </div>
 
-<!-- QR SCANNER PAGE -->
+<!-- QR SCANNER -->
 <div id="qrpage" class="page">
 
 <h2>QR CODE SCANNER</h2>
@@ -162,18 +207,13 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 <div class="note">Press START SCAN and allow camera permission.</div>
 
 <button class="action" id="startBtn" onclick="startQR()">START SCAN</button>
-
 <button class="action secondary" onclick="stopQR()">STOP CAMERA</button>
 
 <div id="reader"></div>
-
 <div id="qrResult" class="result" style="display:none"></div>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
-
-<!-- BACK AT BOTTOM -->
 <button class="back" onclick="closeQR()">‹ BACK</button>
-
 </div>
 
 </div>
@@ -189,7 +229,6 @@ function showPage(id){
  });
 
  document.getElementById(id).classList.add('active');
-
  window.scrollTo(0,0);
 }
 
@@ -223,7 +262,6 @@ const units={
 };
 
 function loadUnits(){
-
  const type=document.getElementById('category').value;
  const from=document.getElementById('fromUnit');
  const to=document.getElementById('toUnit');
@@ -236,15 +274,11 @@ function loadUnits(){
   to.add(new Option(name,name));
  });
 
- if(to.options.length>1){
-  to.selectedIndex=1;
- }
-
+ if(to.options.length>1)to.selectedIndex=1;
  document.getElementById('answer').style.display='none';
 }
 
 function convert(){
-
  const type=document.getElementById('category').value;
  const value=parseFloat(document.getElementById('amount').value);
  const from=document.getElementById('fromUnit').value;
@@ -258,43 +292,32 @@ function convert(){
  const result=value*units[type][from]/units[type][to];
 
  document.getElementById('answer').style.display='block';
-
  document.getElementById('answer').innerHTML=
- '<b>RESULT</b><br><br>'+
- value+' '+from+
- '<br>=<br><b>'+
- Number(result.toPrecision(10))+' '+to+
- '</b>';
+ '<b>RESULT</b><br><br>'+value+' '+from+'<br>=<br><b>'+
+ Number(result.toPrecision(10))+' '+to+'</b>';
 }
 
-/* RIA TRANSLATOR */
+/* TRANSLATOR */
 let originalText='';
 
 function swapLanguages(){
-
  const from=document.getElementById('sourceLang');
  const to=document.getElementById('targetLang');
-
  const old=from.value;
-
  from.value=to.value;
  to.value=old;
 }
 
 function clearTranslator(){
-
  document.getElementById('sourceText').value='';
  originalText='';
-
  document.getElementById('translateBtn').textContent='TRANSLATE';
  document.getElementById('translateBtn').disabled=false;
 }
 
 async function translateText(){
-
  const box=document.getElementById('sourceText');
  const button=document.getElementById('translateBtn');
-
  const text=box.value.trim();
  const from=document.getElementById('sourceLang').value;
  const to=document.getElementById('targetLang').value;
@@ -305,15 +328,8 @@ async function translateText(){
   return;
  }
 
- if(!text){
-  alert('Please enter text');
-  return;
- }
-
- if(from===to){
-  alert('Please select two different languages');
-  return;
- }
+ if(!text){alert('Please enter text');return;}
+ if(from===to){alert('Please select two different languages');return;}
 
  originalText=text;
  button.disabled=true;
@@ -321,15 +337,11 @@ async function translateText(){
  box.value='Translating...';
 
  try{
-
   const url='https://api.mymemory.translated.net/get?q='+
    encodeURIComponent(text)+'&langpair='+from+'|'+to;
 
   const response=await fetch(url);
-
-  if(!response.ok){
-   throw new Error('Network error');
-  }
+  if(!response.ok)throw new Error('Network error');
 
   const data=await response.json();
 
@@ -341,17 +353,324 @@ async function translateText(){
   button.textContent='ORIGINAL';
 
  }catch(error){
-
   box.value=originalText;
-
   alert('Translation failed. Please check your internet connection.');
-
   button.textContent='TRANSLATE';
-
  }finally{
-
   button.disabled=false;
+ }
+}
 
+/* TELUGU PANCHANGAM CALENDAR */
+const CAL_LAT=17.11403;
+const CAL_LON=81.67141;
+const CAL_TZ='Asia/Kolkata';
+
+const teluguMonths=[
+ 'జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్',
+ 'జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'
+];
+
+const weekdays=['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని'];
+
+let calYear;
+let calMonth;
+let selectedDate='';
+let monthDays={};
+
+function todayIST(){
+ const parts=new Intl.DateTimeFormat('en-CA',{
+  timeZone:CAL_TZ,
+  year:'numeric',
+  month:'2-digit',
+  day:'2-digit'
+ }).formatToParts(new Date());
+
+ const get=type=>parts.find(p=>p.type===type).value;
+
+ return get('year')+'-'+get('month')+'-'+get('day');
+}
+
+function dateString(y,m,d){
+ return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+
+function openCalendar(){
+ showPage('calendar');
+
+ if(!calYear){
+  const today=todayIST();
+  const parts=today.split('-').map(Number);
+  calYear=parts[0];
+  calMonth=parts[1]-1;
+  selectedDate=today;
+ }
+
+ loadCalendar();
+}
+
+function changeMonth(step){
+ calMonth+=step;
+
+ if(calMonth<0){
+  calMonth=11;
+  calYear--;
+ }
+ if(calMonth>11){
+  calMonth=0;
+  calYear++;
+ }
+
+ selectedDate='';
+ document.getElementById('panchangDetails').innerHTML=
+ '<div class="panchang-title">రోజువారీ పంచాంగం</div><div class="cal-status">తేదీని ఎంచుకోండి</div>';
+
+ loadCalendar();
+}
+
+function goToday(){
+ const today=todayIST();
+ const parts=today.split('-').map(Number);
+
+ calYear=parts[0];
+ calMonth=parts[1]-1;
+ selectedDate=today;
+
+ loadCalendar();
+}
+
+async function loadCalendar(){
+ const title=document.getElementById('monthTitle');
+ const grid=document.getElementById('calendarGrid');
+ const status=document.getElementById('calStatus');
+
+ title.textContent=teluguMonths[calMonth]+' '+calYear;
+ status.textContent='క్యాలెండర్ లోడ్ అవుతోంది...';
+ grid.innerHTML='';
+
+ const url='https://telugupanchangam.app/api/panchangam/month?year='+
+  calYear+'&month='+(calMonth+1)+
+  '&lat='+CAL_LAT+'&lng='+CAL_LON+
+  '&tz='+encodeURIComponent(CAL_TZ)+'&lang=te';
+
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Calendar network error');
+
+  const result=await response.json();
+  if(result.error)throw new Error(result.error);
+
+  const data=result.data||result;
+  monthDays={};
+
+  (data.days||[]).forEach(day=>{
+   const key=day.date||dateString(calYear,calMonth,day.gregorianDay);
+   monthDays[key]=day;
+  });
+
+  renderCalendar();
+
+  status.textContent='తేదీని ఎంచుకుని పూర్తి పంచాంగం చూడండి';
+
+  if(!selectedDate){
+   selectedDate=todayIST();
+  }
+
+  if(selectedDate.substring(0,7)===
+     calYear+'-'+String(calMonth+1).padStart(2,'0')){
+   loadPanchang(selectedDate);
+  }else{
+   const firstDay=Object.keys(monthDays)[0];
+   if(firstDay){
+    selectedDate=firstDay;
+    loadPanchang(selectedDate);
+   }
+  }
+
+ }catch(error){
+  status.textContent='క్యాలెండర్ లోడ్ కాలేదు. ఇంటర్నెట్ చెక్ చేసి Refresh చేయండి.';
+ }
+}
+
+function renderCalendar(){
+ const grid=document.getElementById('calendarGrid');
+ grid.innerHTML='';
+
+ weekdays.forEach(day=>{
+  const el=document.createElement('div');
+  el.className='weekday';
+  el.textContent=day;
+  grid.appendChild(el);
+ });
+
+ const firstDay=new Date(calYear,calMonth,1).getDay();
+ const totalDays=new Date(calYear,calMonth+1,0).getDate();
+
+ for(let i=0;i<firstDay;i++){
+  const blank=document.createElement('div');
+  blank.className='empty-day';
+  grid.appendChild(blank);
+ }
+
+ const today=todayIST();
+
+ for(let d=1;d<=totalDays;d++){
+  const key=dateString(calYear,calMonth,d);
+  const dayData=monthDays[key]||{};
+  const cell=document.createElement('button');
+
+  cell.type='button';
+  cell.className='day-cell';
+
+  if(key===selectedDate)cell.classList.add('selected');
+  if(key===today)cell.classList.add('today');
+
+  const festivals=dayData.festivals||[];
+  if(festivals.length)cell.classList.add('festival');
+
+  const number=document.createElement('span');
+  number.className='gday';
+  number.textContent=d;
+
+  const tithi=document.createElement('span');
+  tithi.className='tithi';
+  tithi.textContent=(dayData.tithi&&dayData.tithi.te)||'';
+
+  cell.appendChild(number);
+  cell.appendChild(tithi);
+
+  cell.onclick=()=>{
+   selectedDate=key;
+   renderCalendar();
+   loadPanchang(key);
+  };
+
+  grid.appendChild(cell);
+ }
+}
+
+function safeText(value){
+ if(value===null||value===undefined)return '-';
+ if(typeof value==='object'){
+  return value.te||value.name?.te||value.value||'-';
+ }
+ return String(value);
+}
+
+function formatPanchangTime(value){
+ if(!value)return '-';
+
+ try{
+  return new Date(value).toLocaleTimeString('en-IN',{
+   timeZone:CAL_TZ,
+   hour:'2-digit',
+   minute:'2-digit',
+   hour12:true
+  });
+ }catch(e){
+  return String(value);
+ }
+}
+
+function addPanchangRow(label,value){
+ const row=document.createElement('div');
+ row.className='p-row';
+
+ const left=document.createElement('div');
+ left.className='p-label';
+ left.textContent=label;
+
+ const right=document.createElement('div');
+ right.className='p-value';
+ right.textContent=safeText(value);
+
+ row.appendChild(left);
+ row.appendChild(right);
+
+ document.getElementById('panchangDetails').appendChild(row);
+}
+
+async function loadPanchang(date){
+ const box=document.getElementById('panchangDetails');
+
+ box.innerHTML=
+ '<div class="panchang-title">రోజువారీ పంచాంగం</div>'+
+ '<div class="cal-status">పంచాంగం లోడ్ అవుతోంది...</div>';
+
+ const url='https://telugupanchangam.app/api/panchangam?date='+
+  date+'&lat='+CAL_LAT+'&lng='+CAL_LON+
+  '&tz='+encodeURIComponent(CAL_TZ)+'&lang=te';
+
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Panchangam network error');
+
+  const result=await response.json();
+  if(result.error)throw new Error(result.error);
+
+  const p=result.data||result;
+
+  box.innerHTML='';
+
+  const heading=document.createElement('div');
+  heading.className='panchang-title';
+  heading.textContent='పూర్తి పంచాంగం';
+  box.appendChild(heading);
+
+  const dateLine=document.createElement('div');
+  dateLine.className='panchang-date';
+  dateLine.textContent=date;
+  box.appendChild(dateLine);
+
+  addPanchangRow('సంవత్సరం',p.samvatsaram);
+  addPanchangRow('మాసం',p.masa);
+  addPanchangRow('పక్షం',p.paksha);
+  addPanchangRow('తిథి',p.tithi);
+  addPanchangRow('వారం',p.vara);
+  addPanchangRow('నక్షత్రం',p.nakshatra);
+  addPanchangRow('యోగం',p.yoga);
+  addPanchangRow('కరణం',p.karana);
+  addPanchangRow('ఋతువు',p.ritu);
+  addPanchangRow('ఆయనం',p.ayana);
+
+  addPanchangRow('సూర్యోదయం',formatPanchangTime(p.sunrise));
+  addPanchangRow('సూర్యాస్తమయం',formatPanchangTime(p.sunset));
+  addPanchangRow('చంద్రోదయం',formatPanchangTime(p.moonrise));
+  addPanchangRow('చంద్రాస్తమయం',formatPanchangTime(p.moonset));
+
+  function timeRange(obj){
+   if(!obj)return '-';
+   return formatPanchangTime(obj.start)+' - '+formatPanchangTime(obj.end);
+  }
+
+  addPanchangRow('రాహుకాలం',timeRange(p.rahukalam));
+  addPanchangRow('యమగండం',timeRange(p.yamagandam));
+  addPanchangRow('గుళిక కాలం',timeRange(p.gulikaKalam));
+
+  if(p.tithi&&p.tithi.nextTithi){
+   addPanchangRow('తదుపరి తిథి',p.tithi.nextTithi);
+  }
+
+  if(p.tithi&&p.tithi.endsAt){
+   addPanchangRow('తిథి ముగింపు',formatPanchangTime(p.tithi.endsAt));
+  }
+
+  if(p.nakshatra&&p.nakshatra.endsAt){
+   addPanchangRow('నక్షత్రం ముగింపు',formatPanchangTime(p.nakshatra.endsAt));
+  }
+
+  if(p.festivals&&p.festivals.length){
+   const festival=document.createElement('div');
+   festival.className='festival-box';
+   festival.textContent='పండుగలు / విశేషాలు: '+
+    p.festivals.map(f=>f.te||f.name?.te||'').filter(Boolean).join(', ');
+   box.appendChild(festival);
+  }
+
+ }catch(error){
+  box.innerHTML=
+   '<div class="panchang-title">రోజువారీ పంచాంగం</div>'+
+   '<div class="cal-status">పంచాంగం లోడ్ కాలేదు. ఇంటర్నెట్ చెక్ చేసి తేదీని మళ్లీ ఎంచుకోండి.</div>';
  }
 }
 
@@ -361,14 +680,11 @@ let scanning=false;
 let starting=false;
 
 function openQR(){
-
  showPage('qrpage');
-
  document.getElementById('qrResult').style.display='none';
 }
 
 async function startQR(){
-
  if(scanning||starting)return;
 
  if(!window.isSecureContext){
@@ -382,119 +698,78 @@ async function startQR(){
  }
 
  starting=true;
-
  document.getElementById('startBtn').textContent='OPENING CAMERA...';
-
  scanner=new Html5Qrcode('reader');
 
  try{
-
   await scanner.start(
    {facingMode:'environment'},
    {fps:10,qrbox:{width:200,height:200},aspectRatio:1.0},
-
    async function(decodedText){
-
     await stopQR();
     showQRResult(decodedText);
-
    },
-
    function(error){}
-
   );
 
   scanning=true;
-
   document.getElementById('startBtn').textContent='CAMERA ACTIVE';
 
  }catch(err){
-
   scanner=null;
   scanning=false;
-
   document.getElementById('startBtn').textContent='START SCAN';
-
   alert('Camera could not start. Check camera permission.');
-
  }finally{
-
   starting=false;
-
  }
 }
 
 function showQRResult(text){
-
  const box=document.getElementById('qrResult');
-
  box.innerHTML='';
 
  const heading=document.createElement('b');
  heading.textContent='QR DETAILS';
-
  box.appendChild(heading);
 
  const content=document.createElement('div');
-
  content.style.marginTop='12px';
  content.style.overflowWrap='anywhere';
  content.textContent=text;
-
  box.appendChild(content);
 
  if(/^https?:\/\/[^\s]+$/i.test(text.trim())){
-
   const link=document.createElement('a');
-
   link.className='link';
   link.href=text.trim();
   link.textContent='OPEN LINK';
   link.style.display='block';
   link.style.marginTop='16px';
-
   box.appendChild(link);
-
  }
 
  box.style.display='block';
 }
 
 async function stopQR(){
-
  const button=document.getElementById('startBtn');
 
  if(scanner&&(scanning||starting)){
-
   const current=scanner;
-
-  try{
-   await current.stop();
-  }catch(e){}
-
-  try{
-   current.clear();
-  }catch(e){}
-
-  if(scanner===current){
-   scanner=null;
-  }
-
+  try{await current.stop();}catch(e){}
+  try{current.clear();}catch(e){}
+  if(scanner===current)scanner=null;
  }
 
  scanning=false;
  starting=false;
 
- if(button){
-  button.textContent='START SCAN';
- }
-
+ if(button)button.textContent='START SCAN';
 }
 
 async function closeQR(){
-
  await stopQR();
-
  showPage('home');
 }
 
