@@ -73,6 +73,14 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 .p-label{color:#9eb7c8;flex:0 0 42%}
 .p-value{text-align:right;flex:1;overflow-wrap:anywhere}
 .festival-box{color:#ffd36a;text-align:center;font-size:13px;margin-top:10px;line-height:1.6}
+
+/* QR SCANNER */
+.qr-option{width:100%;padding:13px;background:#263e52;color:white;border:1px solid #40586b;border-radius:7px;margin:6px 0;font-size:14px;font-weight:bold;text-align:left}
+.qr-option:active{background:#087e9c}
+.qr-option span{color:#00d9ff;font-size:20px;margin-right:10px}
+.qr-hidden-input{display:none}
+.qr-divider{text-align:center;color:#9eb7c8;font-size:12px;margin:8px 0}
+#qrResult{line-height:1.5}
 </style>
 </head>
 
@@ -199,12 +207,30 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 
 <!-- QR SCANNER -->
 <div id="qrpage" class="page">
-<h2>QR CODE SCANNER</h2>
-<div class="note">Press START SCAN and allow camera permission.</div>
-<button class="action" id="startBtn" onclick="startQR()">START SCAN</button>
+<h2>RIA QR SCANNER</h2>
+
+<div class="note">మీకు నచ్చిన పద్ధతిలో QR Code Scan చేయండి.</div>
+
+<button class="action" id="startBtn" onclick="startQR()">📷 LIVE CAMERA SCAN</button>
+
+<button class="qr-option" onclick="openCameraPhoto()">
+<span>📸</span> TAKE QR PHOTO
+</button>
+
+<button class="qr-option" onclick="openGalleryPhoto()">
+<span>🖼</span> UPLOAD FROM GALLERY
+</button>
+
+<input class="qr-hidden-input" type="file" id="cameraPhotoInput" accept="image/*" capture="environment" onchange="scanQRImage(this)">
+<input class="qr-hidden-input" type="file" id="galleryPhotoInput" accept="image/*" onchange="scanQRImage(this)">
+
+<div class="qr-divider">LIVE CAMERA PREVIEW</div>
 <button class="action secondary" onclick="stopQR()">STOP CAMERA</button>
+
 <div id="reader"></div>
+<div id="qrStatus" class="note"></div>
 <div id="qrResult" class="result" style="display:none"></div>
+
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
 <button class="back" onclick="closeQR()">‹ BACK</button>
 </div>
@@ -215,7 +241,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 
 /* NAVIGATION */
 function showPage(id){
- stopQR();
+ if(id!=='qrpage')stopQR();
 
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
@@ -654,10 +680,12 @@ async function loadPanchang(date){
 let scanner=null;
 let scanning=false;
 let starting=false;
+let imageScanner=null;
 
 function openQR(){
  showPage('qrpage');
  document.getElementById('qrResult').style.display='none';
+ document.getElementById('qrStatus').textContent='';
 }
 
 async function startQR(){
@@ -675,6 +703,8 @@ async function startQR(){
 
  starting=true;
  document.getElementById('startBtn').textContent='OPENING CAMERA...';
+ document.getElementById('qrStatus').textContent='కెమెరా ప్రారంభమవుతోంది...';
+
  scanner=new Html5Qrcode('reader');
 
  try{
@@ -690,14 +720,72 @@ async function startQR(){
 
   scanning=true;
   document.getElementById('startBtn').textContent='CAMERA ACTIVE';
+  document.getElementById('qrStatus').textContent='QR కోడ్‌ను కెమెరా ముందు ఉంచండి.';
 
  }catch(err){
   scanner=null;
   scanning=false;
-  document.getElementById('startBtn').textContent='START SCAN';
+  document.getElementById('startBtn').textContent='📷 LIVE CAMERA SCAN';
+  document.getElementById('qrStatus').textContent='కెమెరా ప్రారంభం కాలేదు.';
   alert('Camera could not start. Check camera permission.');
  }finally{
   starting=false;
+ }
+}
+
+/* OPEN NORMAL CAMERA */
+function openCameraPhoto(){
+ document.getElementById('cameraPhotoInput').value='';
+ document.getElementById('cameraPhotoInput').click();
+}
+
+/* OPEN GALLERY */
+function openGalleryPhoto(){
+ document.getElementById('galleryPhotoInput').value='';
+ document.getElementById('galleryPhotoInput').click();
+}
+
+/* SCAN QR FROM PHOTO */
+async function scanQRImage(input){
+ const file=input.files&&input.files[0];
+ if(!file)return;
+
+ if(!window.Html5Qrcode){
+  alert('QR scanner library is not loaded. Please check internet.');
+  input.value='';
+  return;
+ }
+
+ await stopQR();
+
+ const status=document.getElementById('qrStatus');
+ const resultBox=document.getElementById('qrResult');
+
+ resultBox.style.display='none';
+ status.textContent='ఫోటోలో QR కోడ్ వెతుకుతున్నాను...';
+
+ try{
+  if(imageScanner){
+   try{await imageScanner.clear();}catch(e){}
+   imageScanner=null;
+  }
+
+  imageScanner=new Html5Qrcode('reader');
+
+  const decodedText=await imageScanner.scanFile(file,true);
+
+  showQRResult(decodedText);
+  status.textContent='QR కోడ్ విజయవంతంగా చదివాను!';
+
+ }catch(error){
+  status.textContent='ఈ ఫోటోలో QR కోడ్ కనిపించలేదు. స్పష్టమైన ఫోటో ప్రయత్నించండి.';
+  alert('QR code not found. Please take a clear photo or select another image.');
+ }finally{
+  if(imageScanner){
+   try{await imageScanner.clear();}catch(e){}
+   imageScanner=null;
+  }
+  input.value='';
  }
 }
 
@@ -741,11 +829,17 @@ async function stopQR(){
  scanning=false;
  starting=false;
 
- if(button)button.textContent='START SCAN';
+ if(button)button.textContent='📷 LIVE CAMERA SCAN';
 }
 
 async function closeQR(){
  await stopQR();
+
+ if(imageScanner){
+  try{await imageScanner.clear();}catch(e){}
+  imageScanner=null;
+ }
+
  showPage('home');
 }
 
