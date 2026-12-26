@@ -1,1191 +1,383 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="te">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MINI HUB</title>
-
-<script src="https://unpkg.com/html5-qrcode"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>RIA HUB</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101820;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:#101820;
+ color:white;
+ font-family:Arial,sans-serif;
 }
 header{
- color:#00d9ff;font-size:22px;font-weight:bold;
- padding:17px 5px 5px;
+ text-align:center;
+ color:#00d9ff;
+ font-size:25px;
+ font-weight:bold;
+ padding:17px 8px 5px;
 }
-.sub{color:#aaa;font-size:13px;margin-bottom:15px}
-.page{display:none;padding:10px}
-#home{display:block}
+.sub{
+ text-align:center;
+ color:#9eb7c8;
+ font-size:12px;
+ margin-bottom:17px;
+}
+.container{
+ width:100%;
+ max-width:340px;
+ margin:auto;
+ padding:8px 12px 20px;
+}
 .app{
- display:block;width:92%;margin:12px auto;padding:17px 8px;
- border:0;border-radius:9px;background:#263e52;
- color:white;font-size:17px;font-weight:bold;
+ width:100%;
+ min-height:53px;
+ background:#263e52;
+ color:white;
+ border:0;
+ border-radius:7px;
+ margin-bottom:10px;
+ padding:13px;
+ font-size:17px;
+ font-weight:bold;
+ text-align:left;
+ display:flex;
+ align-items:center;
+ gap:13px;
 }
 .app:active{background:#087e9c}
-.back{
- width:92%;padding:12px;margin:12px auto;
- border:0;border-radius:7px;background:#087e9c;
- color:white;font-size:16px;font-weight:bold;
+.ico{
+ color:#00d9ff;
+ font-size:23px;
+ width:29px;
+ text-align:center;
 }
-h3{color:#00d9ff}
-input,select,textarea{
- width:92%;padding:12px;margin:7px auto;
- border:1px solid #00d9ff;border-radius:6px;
- background:#263e52;color:white;font-size:15px;
+.arrow{
+ margin-left:auto;
+ color:#9eb7c8;
+}
+.footer{
+ text-align:center;
+ color:#aabac6;
+ font-size:12px;
+ margin-top:25px;
+}
+.heart{color:#ff3030}
+.page{display:none}
+.page.active{display:block}
+.back{
+ width:100%;
+ padding:12px;
+ background:#34495e;
+ color:white;
+ border:0;
+ border-radius:6px;
+ font-size:16px;
+ font-weight:bold;
+ margin-bottom:16px;
+}
+h2{
+ text-align:center;
+ color:#00d9ff;
+ font-size:21px;
+ margin:12px 0 18px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ background:#263e52;
+ color:white;
+ border:1px solid #50677c;
+ border-radius:6px;
+ font-size:16px;
+ margin:6px 0;
 }
 .action{
- width:92%;padding:12px;margin:7px auto;
- border:0;border-radius:6px;background:#087e9c;
- color:white;font-size:15px;
-}
-.info{font-size:13px;color:#bbb}
-footer{color:#888;font-size:12px;padding:15px}
-
-/* CALENDAR */
-.calhead{
- display:flex;justify-content:space-between;
- align-items:center;margin:12px 0;
-}
-.calhead button{
- background:#087e9c;color:white;border:0;
- padding:10px 14px;border-radius:6px;font-size:18px;
-}
-.calgrid{
- display:grid;grid-template-columns:repeat(7,1fr);gap:3px;
-}
-.week{color:#00d9ff;font-size:12px;padding:7px 0}
-.day{
- background:#263e52;border-radius:5px;
- min-height:53px;padding:5px 1px;
- font-size:13px;overflow:hidden;
-}
-.day b{display:block;font-size:15px}
-.day small{
- display:block;font-size:9px;color:#b9d8e4;margin-top:4px;
-}
-.day.today{border:1px solid #00d9ff}
-.day.selected{background:#087e9c}
-.day.empty{background:transparent}
-.calinfo{
- background:#263e52;border-radius:9px;
- padding:12px;margin-top:12px;text-align:left;
- font-size:14px;line-height:1.8;
-}
-.calinfo strong{color:#00d9ff}
-.festival{color:#ffcf70}
-
-/* UNIT CONVERTER */
-.converterbox{
- background:#263e52;border-radius:9px;
- padding:12px;margin:10px auto;width:96%;
-}
-.converterbox input,.converterbox select{width:100%}
-.convertresult{
- background:#182b3b;border-radius:8px;
- padding:18px;margin:12px 0;
- color:#00d9ff;font-size:23px;font-weight:bold;
- overflow-wrap:anywhere;
-}
-.hidden{display:none!important}
-
-/* QR SCANNER */
-#qrReader{
- width:100%;max-width:360px;
- margin:15px auto;
- border:2px solid #087e9c;
- border-radius:9px;overflow:hidden;background:#000;
-}
-#qrReader video{
- width:100%!important;
- max-width:100%!important;
- height:auto!important;
- object-fit:contain!important;
- display:block;
-}
-.qrScanButton{
- width:92%;padding:18px 8px;margin:15px auto;
- border:0;border-radius:8px;
- background:#087e9c;color:white;
- font-size:20px;font-weight:bold;
-}
-.qrStatus{
- color:#00d9ff;font-size:17px;
- margin:14px 5px;line-height:1.5;
-}
-.qrResult{
- display:none;background:#263e52;
- border:1px solid #087e9c;
- border-radius:9px;padding:15px 12px;
- margin:15px auto;width:96%;
- text-align:left;
-}
-.qrResult h3{
- text-align:center;font-size:21px;
- margin:5px 0 15px;
-}
-.qrDetails{
- background:#182b3b;border-radius:7px;
- padding:14px;font-size:19px;
- line-height:1.6;overflow-wrap:anywhere;
- white-space:pre-wrap;user-select:text;
-}
-
-/* TELUGU NEWS */
-.newsTop{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:10px 2px 15px;
-}
-.newsLive{
- color:#ff5555;
- font-size:12px;
- font-weight:bold;
-}
-.newsRefresh{
+ width:100%;
+ padding:13px;
  border:0;
  border-radius:6px;
  background:#087e9c;
  color:white;
- padding:10px 13px;
- font-size:13px;
+ font-size:16px;
  font-weight:bold;
+ margin:7px 0;
 }
-.newsUpdated{
- color:#999;
- font-size:11px;
- margin:5px 0 12px;
-}
-.newsLoading{
- color:#00d9ff;
- padding:35px 10px;
- font-size:15px;
-}
-.newsError{
- color:#ffcf70;
- padding:25px 10px;
- font-size:14px;
- line-height:1.6;
-}
-.newsCard{
- display:block;
- width:100%;
- text-align:left;
+.result{
  background:#263e52;
- border-radius:9px;
- overflow:hidden;
- margin:12px auto;
- text-decoration:none;
- color:white;
- border:1px solid #36566b;
-}
-.newsCard img{
- display:block;
- width:100%;
- height:190px;
- object-fit:cover;
- background:#182b3b;
-}
-.newsHeadline{
- padding:12px;
- font-size:17px;
- font-weight:bold;
- line-height:1.55;
-}
-.newsMeta{
- padding:0 12px 12px;
- color:#b5c4cc;
- font-size:11px;
-}
-.newsSmall{
- display:flex;
- gap:11px;
- align-items:center;
- padding:9px;
-}
-.newsSmall img{
- width:112px;
- height:85px;
- flex-shrink:0;
+ padding:13px;
  border-radius:6px;
- object-fit:cover;
+ margin-top:12px;
+ font-size:16px;
+ overflow-wrap:anywhere;
 }
-.newsSmall .newsHeadline{
- padding:0;
- font-size:15px;
- flex:1;
+.note{
+ color:#9eb7c8;
+ font-size:12px;
+ text-align:center;
+ margin:12px 0;
 }
-.newsSmall .newsMeta{
- padding:7px 0 0;
+#reader{
+ width:100%;
+ margin-top:12px;
+ overflow:hidden;
 }
-.newsSection{
- color:#00d9ff;
- font-size:14px;
- text-align:left;
- margin:20px 3px 8px;
- font-weight:bold;
-}
-.newsEmpty{
- color:#aaa;
- font-size:13px;
- padding:15px;
+#reader video{
+ max-width:100%!important;
 }
 </style>
 </head>
 
 <body>
 
-<header>MINI HUB</header>
-<div class="sub">My Mini Apps</div>
+<header>RIA HUB</header>
+<div class="sub">MY MINI APPS</div>
 
-<!-- HOME -->
-<div id="home" class="page">
-<button class="app" onclick="openPage('gmail')">✉ Gmail</button>
-<button class="app" onclick="openPage('translate')">🌐 Google Translator</button>
-<button class="app" onclick="openCalendar()">📅 Calendar</button>
-<button class="app" onclick="openPage('converter')">🔄 Unit Converter</button>
-<button class="app" onclick="openNews()">📰 Telugu News</button>
-<button class="app" onclick="openScanner()">▦ Scanner</button>
-<footer>Presented by Ria <span style="color:#ff4b91">♥</span></footer>
-</div>
+<div class="container">
 
-<!-- GMAIL -->
-<div id="gmail" class="page">
-<h3>GMAIL</h3>
-<button class="action" onclick="external('https://mail.google.com/mail/u/0/#inbox')">OPEN GMAIL INBOX</button>
-<p class="info">Your Gmail Inbox</p>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
+<!-- MAIN MENU -->
+<div id="home" class="page active">
 
-<!-- TRANSLATOR -->
-<div id="translate" class="page">
-<h3>GOOGLE TRANSLATOR</h3>
-<select id="from">
-<option value="te">Telugu</option>
-<option value="en">English</option>
-<option value="hi">Hindi</option>
-<option value="kn">Kannada</option>
-<option value="ta">Tamil</option>
-</select>
-<button class="action" onclick="swapLang()">⇅ SWAP</button>
-<select id="to">
-<option value="en">English</option>
-<option value="te">Telugu</option>
-<option value="hi">Hindi</option>
-<option value="kn">Kannada</option>
-<option value="ta">Tamil</option>
-</select>
-<textarea id="source" rows="3" placeholder="Enter text..."></textarea>
-<button class="action" onclick="translateText()">TRANSLATE</button>
-<textarea id="result" rows="4" placeholder="Translation..." readonly></textarea>
-<p id="status" class="info"></p>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
+<button class="app" onclick="external('https://mail.google.com/mail/u/0/')">
+ <span class="ico">✉</span> GMAIL <span class="arrow">›</span>
+</button>
 
-<!-- CALENDAR -->
-<div id="calendar" class="page">
-<h3>📅 CALENDAR</h3>
-<p class="info">
-వేగేశ్వరపురం, తాళ్లపూడి మండలం<br>
-తూర్పు గోదావరి, ఆంధ్రప్రదేశ్
-</p>
-<div class="calhead">
-<button onclick="changeMonth(-1)">❮</button>
-<b id="monthTitle">Calendar</b>
-<button onclick="changeMonth(1)">❯</button>
+<button class="app" onclick="external('https://translate.google.com/')">
+ <span class="ico">文</span> TRANSLATOR <span class="arrow">›</span>
+</button>
+
+<button class="app" onclick="external('https://www.espncricinfo.com/live-cricket-score')">
+ <span class="ico">🏏</span> CRICKET SCORE <span class="arrow">›</span>
+</button>
+
+<button class="app" onclick="external('https://www.drikpanchang.com/telugu/panchangam/telugu-panchangam.html')">
+ <span class="ico">📅</span> TELUGU CALENDAR <span class="arrow">›</span>
+</button>
+
+<button class="app" onclick="external('https://www.bbc.com/telugu')">
+ <span class="ico">📰</span> BBC NEWS TELUGU <span class="arrow">›</span>
+</button>
+
+<button class="app" onclick="showPage('converter')">
+ <span class="ico">⚖</span> UNIT CONVERTER <span class="arrow">›</span>
+</button>
+
+<button class="app" onclick="openQR()">
+ <span class="ico">▦</span> QR CODE SCANNER <span class="arrow">›</span>
+</button>
+
+<div class="footer">
+ Presented by Ria <span class="heart">♥</span>
 </div>
-<div class="calgrid" id="calendarGrid">
-<div class="week">ఆది</div>
-<div class="week">సోమ</div>
-<div class="week">మంగళ</div>
-<div class="week">బుధ</div>
-<div class="week">గురు</div>
-<div class="week">శుక్ర</div>
-<div class="week">శని</div>
-</div>
-<div class="calinfo" id="panchangDetails">తేదీని ఎంచుకోండి.</div>
-<button class="action" onclick="loadCalendar()">🔄 REFRESH CALENDAR</button>
-<button class="back" onclick="goHome()">BACK</button>
 </div>
 
 <!-- UNIT CONVERTER -->
 <div id="converter" class="page">
-<h3>🔄 UNIT CONVERTER</h3>
-<div class="converterbox">
-<select id="unitCategory" onchange="updateUnits()">
-<option value="length">Length / పొడవు</option>
-<option value="area">Land Area / భూమి కొలతలు</option>
-<option value="weight">Weight / బరువు</option>
-<option value="temperature">Temperature / ఉష్ణోగ్రత</option>
+
+<button class="back" onclick="showPage('home')">‹ BACK</button>
+<h2>UNIT CONVERTER</h2>
+
+<select id="category" onchange="loadUnits()">
+ <option value="length">LENGTH</option>
+ <option value="area">LAND AREA</option>
+ <option value="volume">VOLUME</option>
 </select>
-<input type="number" id="unitInput" placeholder="Enter value" oninput="convertUnit()">
-<select id="unitFrom" onchange="convertUnit()"></select>
-<p class="info">TO</p>
-<select id="unitTo" onchange="convertUnit()"></select>
-<div class="convertresult" id="unitResult">Result</div>
-<p class="info">Enter a value and select units to convert.</p>
+
+<input type="number" id="amount" placeholder="Enter value">
+
+<select id="fromUnit"></select>
+<select id="toUnit"></select>
+
+<button class="action" onclick="convert()">CONVERT</button>
+
+<div id="answer" class="result" style="display:none"></div>
+
+<div class="footer">
+ Presented by Ria <span class="heart">♥</span>
 </div>
-<button class="back" onclick="goHome()">BACK</button>
-</div>
-
-<!-- TELUGU NEWS -->
-<div id="news" class="page">
-
-<h3>📰 TELUGU NEWS</h3>
-
-<div class="newsTop">
- <span class="newsLive">● LIVE UPDATES</span>
- <button class="newsRefresh" onclick="loadNews()">↻ REFRESH</button>
 </div>
 
-<p class="newsUpdated" id="newsUpdated">
-తాజా వార్తలు లోడ్ అవుతున్నాయి...
-</p>
+<!-- QR SCANNER -->
+<div id="qrpage" class="page">
 
-<div id="newsList">
- <div class="newsLoading">వార్తలు లోడ్ అవుతున్నాయి...</div>
+<button class="back" onclick="closeQR()">‹ BACK</button>
+<h2>QR CODE SCANNER</h2>
+
+<div class="note">
+ Press START SCAN and allow camera permission.
 </div>
 
-<button class="action" onclick="loadNews()">LOAD LATEST NEWS</button>
+<button class="action" id="startBtn" onclick="startQR()">START SCAN</button>
+<button class="action" style="background:#34495e" onclick="stopQR()">STOP CAMERA</button>
 
-<button class="back" onclick="goHome()">BACK</button>
+<div id="reader"></div>
 
+<div id="qrResult" class="result" style="display:none"></div>
+
+<div class="footer">
+ Presented by Ria <span class="heart">♥</span>
+</div>
 </div>
 
-<!-- SCANNER -->
-<div id="scanner" class="page">
-<h3>QR SCANNER</h3>
-<button class="qrScanButton" id="scanButton" onclick="startQRScanner()">SCAN QR</button>
-<div id="qrReader" style="display:none"></div>
-<p id="qrStatus" class="qrStatus"></p>
-<div id="qrResult" class="qrResult">
-<h3>SCAN DETAILS</h3>
-<div class="qrDetails" id="qrDetails"></div>
-</div>
-<button class="back" onclick="closeScanner()">BACK</button>
 </div>
 
 <script>
+/* PAGE NAVIGATION */
 
-// PAGE NAVIGATION
-
-function openPage(id){
+function showPage(id){
+ stopQR();
  document.querySelectorAll('.page').forEach(p=>{
-  p.style.display='none';
+   p.classList.remove('active');
  });
- document.getElementById(id).style.display='block';
-}
-
-function goHome(){
- if(qrScanning) stopQRScanner();
- openPage('home');
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
 
 function external(url){
- window.open(url,'_blank');
+ window.location.href=url;
 }
 
-// TRANSLATOR
+/* UNIT CONVERTER */
 
-function swapLang(){
- let f=document.getElementById('from');
- let t=document.getElementById('to');
- let old=f.value;
- f.value=t.value;
- t.value=old;
-}
-
-async function translateText(){
- let text=document.getElementById('source').value;
- let from=document.getElementById('from').value;
- let to=document.getElementById('to').value;
- let status=document.getElementById('status');
- let result=document.getElementById('result');
-
- if(!text.trim()) return;
-
- status.innerText='Translating...';
- result.value='';
-
- try{
-  let url='https://api.mymemory.translated.net/get?q='+
-  encodeURIComponent(text)+'&langpair='+from+'|'+to;
-
-  let response=await fetch(url);
-  let data=await response.json();
-
-  result.value=data.responseData.translatedText;
-  status.innerText='Translation complete';
-
- }catch(e){
-  status.innerText='Translation failed. Try again.';
- }
-}
-
-// CALENDAR
-
-const CAL_LAT=17.11403;
-const CAL_LON=81.67141;
-const CAL_TZ='Asia/Kolkata';
-
-let calYear;
-let calMonth;
-let selectedDate='';
-
-function todayIST(){
- return new Intl.DateTimeFormat('en-CA',{
-  timeZone:'Asia/Kolkata',
-  year:'numeric',month:'2-digit',day:'2-digit'
- }).format(new Date());
-}
-
-function openCalendar(){
- openPage('calendar');
-
- if(!calYear){
-  let today=todayIST().split('-');
-  calYear=Number(today[0]);
-  calMonth=Number(today[1])-1;
-  selectedDate=todayIST();
- }
-
- loadCalendar();
-}
-
-function changeMonth(n){
- calMonth+=n;
-
- if(calMonth<0){
-  calMonth=11;
-  calYear--;
- }
- if(calMonth>11){
-  calMonth=0;
-  calYear++;
- }
-
- loadCalendar();
-}
-
-async function loadCalendar(){
- let grid=document.getElementById('calendarGrid');
- let details=document.getElementById('panchangDetails');
-
- grid.innerHTML=`
- <div class="week">ఆది</div>
- <div class="week">సోమ</div>
- <div class="week">మంగళ</div>
- <div class="week">బుధ</div>
- <div class="week">గురు</div>
- <div class="week">శుక్ర</div>
- <div class="week">శని</div>`;
-
- document.getElementById('monthTitle').innerText=
-  calYear+' / '+String(calMonth+1).padStart(2,'0');
-
- details.innerText='క్యాలెండర్ లోడ్ అవుతోంది...';
-
- try{
-  let url='https://telugupanchangam.app/api/panchangam/month?year='+
-  calYear+'&month='+(calMonth+1)+
-  '&lat='+CAL_LAT+'&lng='+CAL_LON+
-  '&tz='+CAL_TZ+'&lang=te';
-
-  let response=await fetch(url);
-  if(!response.ok) throw new Error('Calendar API error');
-
-  let result=await response.json();
-  let data=result.data;
-
-  if(data.monthName && data.monthName.te){
-   document.getElementById('monthTitle').innerText=
-    data.monthName.te+' - '+calYear;
-  }
-
-  let firstDay=new Date(calYear,calMonth,1).getDay();
-
-  for(let i=0;i<firstDay;i++){
-   let empty=document.createElement('div');
-   empty.className='day empty';
-   grid.appendChild(empty);
-  }
-
-  data.days.forEach(day=>{
-   let cell=document.createElement('div');
-   cell.className='day';
-
-   if(day.date===todayIST()) cell.classList.add('today');
-   if(day.date===selectedDate) cell.classList.add('selected');
-
-   cell.innerHTML=`
-    <b>${day.gregorianDay}</b>
-    <small>${day.tithi?.te||''}</small>`;
-
-   if(day.festivals && day.festivals.length){
-    cell.innerHTML+=`<small style="color:#ffcf70">★</small>`;
-   }
-
-   cell.onclick=()=>{
-    selectedDate=day.date;
-    loadCalendar();
-    loadPanchang(day.date);
-   };
-
-   grid.appendChild(cell);
-  });
-
-  loadPanchang(selectedDate||todayIST());
-
- }catch(e){
-  details.innerText='క్యాలెండర్ లోడ్ కాలేదు. ఇంటర్నెట్ చెక్ చేసి Refresh చేయండి.';
- }
-}
-
-async function loadPanchang(date){
- let details=document.getElementById('panchangDetails');
- details.innerHTML='పంచాంగం లోడ్ అవుతోంది...';
-
- try{
-  let url='https://telugupanchangam.app/api/panchangam?date='+
-  date+'&lat='+CAL_LAT+'&lng='+CAL_LON+
-  '&tz='+CAL_TZ+'&lang=te';
-
-  let response=await fetch(url);
-  if(!response.ok) throw new Error('Panchang API error');
-
-  let result=await response.json();
-  let p=result.data;
-
-  function time(value){
-   if(!value) return '--';
-   return new Date(value).toLocaleTimeString('en-IN',{
-    timeZone:CAL_TZ,hour:'2-digit',minute:'2-digit'
-   });
-  }
-
-  let festivals='';
-
-  if(p.festivals && p.festivals.length){
-   festivals=p.festivals.map(f=>f.te).join(', ');
-  }else{
-   festivals='ప్రత్యేక పండుగ లేదు';
-  }
-
-  details.innerHTML=`
-   <div style="text-align:center;color:#00d9ff;font-weight:bold">
-    ${date}
-   </div>
-   <hr style="border-color:#426174">
-
-   <strong>సంవత్సరం:</strong> ${p.samvatsaram?.te||'--'}<br>
-   <strong>మాసం:</strong> ${p.masa?.te||'--'}<br>
-   <strong>పక్షం:</strong> ${p.paksha?.te||'--'}<br>
-   <strong>తిథి:</strong> ${p.tithi?.te||'--'}<br>
-   <strong>నక్షత్రం:</strong> ${p.nakshatra?.te||'--'}<br>
-   <strong>యోగం:</strong> ${p.yoga?.te||'--'}<br>
-   <strong>కరణం:</strong> ${p.karana?.te||'--'}<br>
-   <strong>వారం:</strong> ${p.vara?.te||'--'}<br>
-   <strong>ఋతువు:</strong> ${p.ritu?.te||'--'}<br>
-   <strong>ఆయనం:</strong> ${p.ayana?.te||'--'}<br>
-
-   <hr style="border-color:#426174">
-
-   <strong>సూర్యోదయం:</strong> ${time(p.sunrise)}<br>
-   <strong>సూర్యాస్తమయం:</strong> ${time(p.sunset)}<br>
-   <strong>చంద్రోదయం:</strong> ${time(p.moonrise)}<br>
-   <strong>చంద్రాస్తమయం:</strong> ${time(p.moonset)}<br>
-
-   <hr style="border-color:#426174">
-
-   <strong>రాహుకాలం:</strong>
-   ${time(p.rahukalam?.start)} - ${time(p.rahukalam?.end)}<br>
-
-   <strong>యమగండం:</strong>
-   ${time(p.yamagandam?.start)} - ${time(p.yamagandam?.end)}<br>
-
-   <strong>గుళికకాలం:</strong>
-   ${time(p.gulikaKalam?.start)} - ${time(p.gulikaKalam?.end)}<br>
-
-   <hr style="border-color:#426174">
-
-   <strong>పండుగలు:</strong>
-   <span class="festival">${festivals}</span>
-  `;
-
- }catch(e){
-  details.innerText='ఈ తేదీ పంచాంగం పొందలేకపోయాం. మళ్ళీ ప్రయత్నించండి.';
- }
-}
-
-// UNIT CONVERTER
-
-const unitData={
+const units={
  length:{
-  'Millimeter':0.001,
-  'Centimeter':0.01,
-  'Meter':1,
-  'Kilometer':1000,
-  'Inch':0.0254,
-  'Feet':0.3048,
-  'Yard':0.9144,
-  'Mile':1609.344
+  "Meter":1,
+  "Kilometer":1000,
+  "Centimeter":0.01,
+  "Millimeter":0.001,
+  "Foot":0.3048,
+  "Inch":0.0254
  },
  area:{
-  'Square Feet':1,
-  'Square Yard':9,
-  'Cent':435.6,
-  'Guntha':1089,
-  'Acre':43560,
-  'Hectare':107639.104,
-  'Square Meter':10.7639,
-  'Bigha (approx.)':27000
+  "Square Meter":1,
+  "Square Foot":0.09290304,
+  "Acre":4046.8564224,
+  "Cent":40.468564224,
+  "Hectare":10000
  },
- weight:{
-  'Milligram':0.000001,
-  'Gram':0.001,
-  'Kilogram':1,
-  'Quintal':100,
-  'Ton':1000,
-  'Pound':0.453592,
-  'Ounce':0.0283495
+ volume:{
+  "Liter":1,
+  "Milliliter":0.001,
+  "Cubic Meter":1000,
+  "Cubic Foot":28.3168466
  }
 };
 
-function updateUnits(){
- let category=document.getElementById('unitCategory').value;
- let from=document.getElementById('unitFrom');
- let to=document.getElementById('unitTo');
+function loadUnits(){
+ const type=document.getElementById('category').value;
+ const from=document.getElementById('fromUnit');
+ const to=document.getElementById('toUnit');
 
  from.innerHTML='';
  to.innerHTML='';
 
- if(category==='temperature'){
-  ['Celsius','Fahrenheit','Kelvin'].forEach(unit=>{
-   from.add(new Option(unit,unit));
-   to.add(new Option(unit,unit));
-  });
- }else{
-  Object.keys(unitData[category]).forEach(unit=>{
-   from.add(new Option(unit,unit));
-   to.add(new Option(unit,unit));
-  });
- }
+ Object.keys(units[type]).forEach((name,i)=>{
+  from.add(new Option(name,name));
+  to.add(new Option(name,name));
+ });
 
- if(category==='length'){
-  from.value='Feet';to.value='Meter';
- }
- if(category==='area'){
-  from.value='Cent';to.value='Acre';
- }
- if(category==='weight'){
-  from.value='Kilogram';to.value='Gram';
- }
-
- convertUnit();
+ if(to.options.length>1)to.selectedIndex=1;
+ document.getElementById('answer').style.display='none';
 }
 
-function convertTemperature(value,from,to){
- let c=value;
-
- if(from==='Fahrenheit') c=(value-32)*5/9;
- if(from==='Kelvin') c=value-273.15;
-
- if(to==='Celsius') return c;
- if(to==='Fahrenheit') return (c*9/5)+32;
- if(to==='Kelvin') return c+273.15;
-}
-
-function convertUnit(){
- let category=document.getElementById('unitCategory').value;
- let value=parseFloat(document.getElementById('unitInput').value);
- let from=document.getElementById('unitFrom').value;
- let to=document.getElementById('unitTo').value;
- let result=document.getElementById('unitResult');
+function convert(){
+ const type=document.getElementById('category').value;
+ const value=parseFloat(document.getElementById('amount').value);
+ const from=document.getElementById('fromUnit').value;
+ const to=document.getElementById('toUnit').value;
 
  if(!Number.isFinite(value)){
-  result.innerText='Result';
+  alert('Please enter a valid number');
   return;
  }
 
- let answer;
+ const result=value*units[type][from]/units[type][to];
 
- if(category==='temperature'){
-  answer=convertTemperature(value,from,to);
- }else{
-  answer=value*unitData[category][from]/unitData[category][to];
- }
-
- result.innerText=Number(answer.toFixed(6)).toLocaleString('en-IN');
+ document.getElementById('answer').style.display='block';
+ document.getElementById('answer').innerHTML=
+  '<b>RESULT</b><br><br>'+
+  value+' '+from+'<br>=<br><b>'+
+  Number(result.toPrecision(10))+' '+to+'</b>';
 }
 
-// TELUGU NEWS
+/* QR SCANNER */
 
-const NEWS_FEEDS=[
- {
-  name:'ABP Desam',
-  url:'https://telugu.abplive.com/news/feed'
- },
- {
-  name:'ఆంధ్రప్రదేశ్',
-  url:'https://telugu.abplive.com/andhra-pradesh/feed'
- },
- {
-  name:'తెలంగాణ',
-  url:'https://telugu.abplive.com/telangana/feed'
- },
- {
-  name:'క్రీడలు',
-  url:'https://telugu.abplive.com/sports/feed'
- }
-];
+let scanner=null;
+let scanning=false;
 
-let newsLoading=false;
-let lastNewsUpdate=0;
-
-function getNewsImage(item){
-
- if(item.thumbnail) return item.thumbnail;
-
- if(item.enclosure && item.enclosure.link){
-  return item.enclosure.link;
- }
-
- let html=item.content||item.description||'';
-
- let match=html.match(/<img[^>]+src=["']([^"']+)["']/i);
-
- if(match) return match[1];
-
- return '';
-}
-
-function cleanNewsText(text){
-
- let div=document.createElement('div');
- div.innerHTML=text||'';
-
- return (div.textContent||div.innerText||'')
-  .replace(/\s+/g,' ').trim();
-
-}
-
-function newsTime(date){
-
- if(!date) return '';
-
- let d=new Date(date);
-
- if(isNaN(d.getTime())) return '';
-
- return d.toLocaleString('te-IN',{
-  timeZone:'Asia/Kolkata',
-  day:'numeric',
-  month:'short',
-  hour:'2-digit',
-  minute:'2-digit'
- });
-
-}
-
-async function fetchNewsFeed(feed){
-
- let api='https://api.rss2json.com/v1/api.json?rss_url='+
- encodeURIComponent(feed.url);
-
- let response=await fetch(api);
-
- if(!response.ok) throw new Error('News feed error');
-
- let data=await response.json();
-
- if(data.status!=='ok') throw new Error('RSS error');
-
- return (data.items||[]).map(item=>({
-
-  title:cleanNewsText(item.title),
-  link:item.link,
-  image:getNewsImage(item),
-  date:item.pubDate,
-  source:feed.name
-
- })).filter(item=>
-  item.title && item.link && item.image
- );
-
-}
-
-function renderNews(items){
-
- let container=document.getElementById('newsList');
-
- container.innerHTML='';
-
- if(!items.length){
-
-  container.innerHTML=
-  '<div class="newsEmpty">ఫోటోలతో కూడిన తాజా వార్తలు ప్రస్తుతం అందుబాటులో లేవు. Refresh చేయండి.</div>';
-
-  return;
-
- }
-
- // First story - large photo
-
- let first=items[0];
-
- let main=document.createElement('a');
-
- main.className='newsCard';
- main.href=first.link;
- main.target='_blank';
- main.rel='noopener';
-
- let mainImg=document.createElement('img');
- mainImg.src=first.image;
- mainImg.alt=first.title;
- mainImg.loading='eager';
-
- mainImg.onerror=()=>main.remove();
-
- let title=document.createElement('div');
- title.className='newsHeadline';
- title.textContent=first.title;
-
- let meta=document.createElement('div');
- meta.className='newsMeta';
- meta.textContent=first.source+' · '+newsTime(first.date);
-
- main.appendChild(mainImg);
- main.appendChild(title);
- main.appendChild(meta);
-
- container.appendChild(main);
-
- // Remaining stories - small photos
-
- let heading=document.createElement('div');
- heading.className='newsSection';
- heading.textContent='మరిన్ని తాజా వార్తలు';
-
- container.appendChild(heading);
-
- items.slice(1).forEach(item=>{
-
-  let card=document.createElement('a');
-
-  card.className='newsCard newsSmall';
-  card.href=item.link;
-  card.target='_blank';
-  card.rel='noopener';
-
-  let img=document.createElement('img');
-  img.src=item.image;
-  img.alt=item.title;
-  img.loading='lazy';
-
-  img.onerror=()=>card.remove();
-
-  let content=document.createElement('div');
-  content.style.flex='1';
-
-  let headline=document.createElement('div');
-  headline.className='newsHeadline';
-  headline.textContent=item.title;
-
-  let info=document.createElement('div');
-  info.className='newsMeta';
-  info.textContent=item.source+' · '+newsTime(item.date);
-
-  content.appendChild(headline);
-  content.appendChild(info);
-
-  card.appendChild(img);
-  card.appendChild(content);
-
-  container.appendChild(card);
-
- });
-
-}
-
-async function loadNews(){
-
- if(newsLoading) return;
-
- newsLoading=true;
-
- let container=document.getElementById('newsList');
- let updated=document.getElementById('newsUpdated');
-
- if(!lastNewsUpdate){
-  container.innerHTML=
-  '<div class="newsLoading">తాజా తెలుగు వార్తలు లోడ్ అవుతున్నాయి...</div>';
- }
-
- updated.innerText='వార్తలు పొందుతున్నాం...';
-
- try{
-
-  let results=await Promise.allSettled(
-   NEWS_FEEDS.map(feed=>fetchNewsFeed(feed))
-  );
-
-  let allNews=[];
-
-  results.forEach(result=>{
-
-   if(result.status==='fulfilled'){
-    allNews=allNews.concat(result.value);
-   }
-
-  });
-
-  // Remove duplicate headlines
-
-  let seen={};
-
-  allNews=allNews.filter(item=>{
-
-   let key=item.title.toLowerCase();
-
-   if(seen[key]) return false;
-
-   seen[key]=true;
-
-   return true;
-
-  });
-
-  // Latest stories first
-
-  allNews.sort((a,b)=>
-   new Date(b.date)-new Date(a.date)
-  );
-
-  if(!allNews.length){
-
-   if(!lastNewsUpdate){
-
-    container.innerHTML=
-    '<div class="newsError">వార్తలు లోడ్ కాలేదు. Internet connection చెక్ చేసి మళ్ళీ Refresh చేయండి.</div>';
-
-   }
-
-   updated.innerText='News connection unavailable';
-
-  }else{
-
-   renderNews(allNews.slice(0,25));
-
-   lastNewsUpdate=Date.now();
-
-   updated.innerText=
-   'చివరి అప్‌డేట్: '+
-   new Date().toLocaleTimeString('te-IN',{
-    timeZone:'Asia/Kolkata',
-    hour:'2-digit',
-    minute:'2-digit'
-   });
-
-  }
-
- }catch(error){
-
-  if(!lastNewsUpdate){
-
-   container.innerHTML=
-   '<div class="newsError">వార్తలు పొందలేకపోయాం. మళ్ళీ ప్రయత్నించండి.</div>';
-
-  }
-
-  updated.innerText='News update failed';
-
- }
-
- newsLoading=false;
-
-}
-
-function openNews(){
-
- openPage('news');
-
- loadNews();
-
-}
-
-// Automatically refresh every 5 minutes
-
-setInterval(function(){
-
- if(document.getElementById('news').style.display==='block'){
-  loadNews();
- }
-
-},300000);
-
-// QR SCANNER
-
-let qrScanner=null;
-let qrScanning=false;
-let qrProcessing=false;
-
-function openScanner(){
-
- openPage('scanner');
-
- document.getElementById('qrReader').style.display='none';
- document.getElementById('scanButton').style.display='block';
+function openQR(){
+ showPage('qrpage');
  document.getElementById('qrResult').style.display='none';
- document.getElementById('qrStatus').innerText='';
-
- qrProcessing=false;
-
 }
 
-async function startQRScanner(){
+function startQR(){
+ if(scanning)return;
 
- let status=document.getElementById('qrStatus');
- let reader=document.getElementById('qrReader');
-
- if(qrScanning) return;
+ if(!window.isSecureContext){
+  alert('Camera requires a secure HTTPS connection.');
+  return;
+ }
 
  if(!window.Html5Qrcode){
-
-  status.innerText='Scanner library unavailable. Check internet.';
+  alert('QR scanner library is not loaded. Please check internet.');
   return;
-
  }
 
- qrProcessing=false;
+ scanner=new Html5Qrcode('reader');
 
- document.getElementById('scanButton').style.display='none';
- document.getElementById('qrResult').style.display='none';
+ scanner.start(
+  {facingMode:'environment'},
+  {fps:8,qrbox:{width:190,height:190}},
+  function(decodedText){
+   document.getElementById('qrResult').style.display='block';
+   document.getElementById('qrResult').innerHTML=
+    '<b>QR DETAILS</b><br><br>'+
+    '<div></div>';
 
- reader.style.display='block';
- status.innerText='Opening Camera...';
+   document.getElementById('qrResult').querySelector('div')
+    .textContent=decodedText;
 
- try{
+   stopQR();
+  },
+  function(error){ }
+ ).then(()=>{
+  scanning=true;
+ }).catch(err=>{
+  scanner=null;
+  alert('Camera permission failed or camera is unavailable.');
+ });
+}
 
-  if(!qrScanner){
-
-   qrScanner=new Html5Qrcode(
-    'qrReader',
-    {
-     formatsToSupport:[
-      Html5QrcodeSupportedFormats.QR_CODE
-     ],
-     verbose:false
-    }
-   );
-
-  }
-
-  await qrScanner.start(
-
-   {facingMode:{ideal:'environment'}},
-
-   {
-    fps:5,
-
-    qrbox:function(width,height){
-
-     let size=Math.floor(
-      Math.min(width,height,240)*0.75
-     );
-
-     return {
-      width:size,
-      height:size
-     };
-
-    },
-
-    disableFlip:true
-
-   },
-
-   function(decodedText){
-
-    if(qrProcessing) return;
-
-    qrProcessing=true;
-
-    showQRResult(decodedText);
-
-   },
-
-   function(errorMessage){}
-
-  );
-
-  qrScanning=true;
-
-  status.innerText='QR CODE SHOW CHEYYANDI';
-
- }catch(error){
-
-  qrScanning=false;
-
-  reader.style.display='none';
-
-  document.getElementById('scanButton').style.display='block';
-
-  status.innerText='Camera start failed. Check camera permission.';
-
+function stopQR(){
+ if(scanner && scanning){
+  scanner.stop().then(()=>{
+   scanner.clear();
+   scanner=null;
+   scanning=false;
+  }).catch(()=>{
+   scanner=null;
+   scanning=false;
+  });
  }
-
 }
 
-async function stopQRScanner(){
-
- if(qrScanner && qrScanning){
-
-  try{
-   await qrScanner.stop();
-  }catch(error){}
-
- }
-
- qrScanning=false;
-
+function closeQR(){
+ stopQR();
+ showPage('home');
 }
 
-async function showQRResult(text){
+/* STARTUP */
 
- await stopQRScanner();
-
- document.getElementById('qrReader').style.display='none';
- document.getElementById('scanButton').style.display='none';
-
- document.getElementById('qrDetails').textContent=text;
- document.getElementById('qrResult').style.display='block';
-
- document.getElementById('qrStatus').innerText=
- 'QR SCANNED SUCCESSFULLY';
-
-}
-
-async function closeScanner(){
-
- await stopQRScanner();
-
- qrProcessing=false;
-
- openPage('home');
-
-}
-
-// INITIALIZE
-
-updateUnits();
+loadUnits();
 
 </script>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 </body>
 </html>
