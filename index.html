@@ -6,113 +6,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#101820">
 <title>RIA HUB</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101820;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;color:#00d9ff;
- font-size:25px;font-weight:bold;
- padding:17px 8px 5px;
-}
-.sub{
- text-align:center;color:#9eb7c8;
- font-size:12px;margin-bottom:17px;
-}
-.container{
- width:100%;max-width:340px;
- margin:auto;padding:8px 12px 20px;
-}
-.app{
- width:100%;min-height:53px;
- background:#263e52;color:white;
- border:0;border-radius:7px;
- margin-bottom:10px;padding:13px;
- font-size:17px;font-weight:bold;
- text-align:left;display:flex;
- align-items:center;gap:13px;
-}
+body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif}
+header{text-align:center;color:#00d9ff;font-size:25px;font-weight:bold;padding:17px 8px 5px}
+.sub{text-align:center;color:#9eb7c8;font-size:12px;margin-bottom:17px}
+.container{width:100%;max-width:340px;margin:auto;padding:8px 12px 20px}
+.app{width:100%;min-height:53px;background:#263e52;color:white;border:0;border-radius:7px;margin-bottom:10px;padding:13px;font-size:17px;font-weight:bold;text-align:left;display:flex;align-items:center;gap:13px}
 .app:active{background:#087e9c}
-.ico{
- color:#00d9ff;font-size:23px;
- width:29px;text-align:center;
-}
+.ico{color:#00d9ff;font-size:23px;width:29px;text-align:center}
 .arrow{margin-left:auto;color:#9eb7c8}
-.footer{
- text-align:center;color:#aabac6;
- font-size:12px;margin-top:25px;
-}
+.footer{text-align:center;color:#aabac6;font-size:12px;margin-top:25px}
 .heart{color:#ff3030}
 .page{display:none}
 .page.active{display:block}
-.back{
- width:100%;padding:12px;
- background:#34495e;color:white;
- border:0;border-radius:6px;
- font-size:16px;font-weight:bold;
- margin-bottom:16px;
-}
-h2{
- text-align:center;color:#00d9ff;
- font-size:21px;margin:12px 0 18px;
-}
-input,select,textarea{
- width:100%;padding:13px;
- background:#263e52;color:white;
- border:1px solid #50677c;
- border-radius:6px;font-size:16px;
- margin:6px 0;
-}
-textarea{
- min-height:85px;resize:vertical;
- font-family:Arial,sans-serif;
-}
-.action{
- width:100%;padding:13px;
- border:0;border-radius:6px;
- background:#087e9c;color:white;
- font-size:16px;font-weight:bold;
- margin:7px 0;
-}
+.back{width:100%;padding:12px;background:#34495e;color:white;border:0;border-radius:6px;font-size:16px;font-weight:bold;margin-bottom:16px}
+h2{text-align:center;color:#00d9ff;font-size:21px;margin:12px 0 18px}
+input,select,textarea{width:100%;padding:13px;background:#263e52;color:white;border:1px solid #50677c;border-radius:6px;font-size:16px;margin:6px 0}
+textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
+.action{width:100%;padding:13px;border:0;border-radius:6px;background:#087e9c;color:white;font-size:16px;font-weight:bold;margin:7px 0}
 .secondary{background:#34495e}
-.result{
- background:#263e52;padding:13px;
- border-radius:6px;margin-top:12px;
- font-size:16px;overflow-wrap:anywhere;
-}
-.note{
- color:#9eb7c8;font-size:12px;
- text-align:center;margin:12px 0;
-}
-#reader{
- width:100%;margin-top:12px;
- overflow:hidden;border-radius:8px;
-}
-#reader video{
- display:block;
- width:100%!important;
- height:auto!important;
- max-width:100%!important;
- object-fit:contain!important;
- transform:none!important;
-}
+.result{background:#263e52;padding:13px;border-radius:6px;margin-top:12px;font-size:16px;overflow-wrap:anywhere}
+.note{color:#9eb7c8;font-size:12px;text-align:center;margin:12px 0}
+#reader{width:100%;margin-top:12px;overflow:hidden;border-radius:8px}
+#reader video{display:block;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;transform:none!important}
 #reader canvas{max-width:100%!important}
-.link{
- color:#00d9ff;
- text-decoration:underline;
- overflow-wrap:anywhere;
-}
-.langrow{
- display:flex;gap:8px;align-items:center;
-}
-.langrow select{min-width:0;flex:1}
-#translateResult{white-space:pre-wrap}
+.link{color:#00d9ff;text-decoration:underline;overflow-wrap:anywhere}
+.translate-row{display:flex;gap:7px;align-items:stretch}
+.translate-row textarea{flex:1;min-width:0;margin:6px 0;min-height:105px}
+.translate-row button{width:88px;flex-shrink:0;margin:6px 0;padding:8px 5px;font-size:14px}
+.langrow{display:flex;gap:7px;align-items:center;margin-top:5px}
+.langrow select{min-width:0;flex:1;font-size:14px;padding:11px 5px}
+.langrow button{width:42px;flex-shrink:0;padding:10px 4px;margin:6px 0}
 </style>
 </head>
-
 <body>
 
 <header>RIA HUB</header>
@@ -120,87 +47,74 @@ textarea{
 
 <div class="container">
 
-<!-- HOME -->
 <div id="home" class="page active">
 
 <button class="app" onclick="external('https://mail.google.com/mail/u/0/')">
- <span class="ico">✉</span> GMAIL <span class="arrow">›</span>
+<span class="ico">✉</span> GMAIL <span class="arrow">›</span>
 </button>
 
 <button class="app" onclick="showPage('translator')">
- <span class="ico">文</span> TRANSLATOR <span class="arrow">›</span>
+<span class="ico">文</span> TRANSLATOR <span class="arrow">›</span>
 </button>
 
-<button class="app" onclick="external('https://www.espncricinfo.com/live-cricket-score')">
- <span class="ico">🏏</span> CRICKET SCORE <span class="arrow">›</span>
+<button class="app" onclick="external('https://m.cricbuzz.com/')">
+<span class="ico">🏏</span> CRICKET SCORE <span class="arrow">›</span>
 </button>
 
 <button class="app" onclick="external('https://www.drikpanchang.com/telugu/panchangam/telugu-panchangam.html')">
- <span class="ico">📅</span> TELUGU CALENDAR <span class="arrow">›</span>
+<span class="ico">📅</span> TELUGU CALENDAR <span class="arrow">›</span>
 </button>
 
 <button class="app" onclick="external('https://www.bbc.com/telugu')">
- <span class="ico">📰</span> BBC NEWS TELUGU <span class="arrow">›</span>
+<span class="ico">📰</span> BBC NEWS TELUGU <span class="arrow">›</span>
 </button>
 
 <button class="app" onclick="showPage('converter')">
- <span class="ico">⚖</span> UNIT CONVERTER <span class="arrow">›</span>
+<span class="ico">⚖</span> UNIT CONVERTER <span class="arrow">›</span>
 </button>
 
 <button class="app" onclick="openQR()">
- <span class="ico">▦</span> QR CODE SCANNER <span class="arrow">›</span>
+<span class="ico">▦</span> QR CODE SCANNER <span class="arrow">›</span>
 </button>
 
-<div class="footer">
- Presented by Ria <span class="heart">♥</span>
-</div>
+<div class="footer">Presented by Ria <span class="heart">♥</span></div>
 </div>
 
-<!-- TRANSLATOR -->
+<!-- RIA TRANSLATOR -->
 <div id="translator" class="page">
 
 <button class="back" onclick="showPage('home')">‹ BACK</button>
 <h2>RIA TRANSLATOR</h2>
 
-<div class="langrow">
- <select id="sourceLang">
-  <option value="te">TELUGU</option>
-  <option value="en">ENGLISH</option>
-  <option value="hi">HINDI</option>
-  <option value="kn">KANNADA</option>
-  <option value="ta">TAMIL</option>
- </select>
-
- <button class="action" style="width:48px;margin:6px 0" onclick="swapLanguages()">⇄</button>
-
- <select id="targetLang">
-  <option value="en">ENGLISH</option>
-  <option value="te">TELUGU</option>
-  <option value="hi">HINDI</option>
-  <option value="kn">KANNADA</option>
-  <option value="ta">TAMIL</option>
- </select>
-</div>
-
+<div class="translate-row">
 <textarea id="sourceText" placeholder="Type your text here..."></textarea>
-
-<button class="action" onclick="translateText()" id="translateBtn">
- TRANSLATE
-</button>
-
-<button class="action secondary" onclick="clearTranslator()">
- CLEAR
-</button>
-
-<div id="translateResult" class="result" style="display:none"></div>
-
-<div class="note">
- Ria Translator · Five Languages
+<button class="action" id="translateBtn" onclick="translateText()">TRANSLATE</button>
 </div>
 
-<div class="footer">
- Presented by Ria <span class="heart">♥</span>
+<div class="langrow">
+<select id="sourceLang">
+<option value="te">TELUGU</option>
+<option value="en">ENGLISH</option>
+<option value="hi">HINDI</option>
+<option value="kn">KANNADA</option>
+<option value="ta">TAMIL</option>
+</select>
+
+<button class="action" onclick="swapLanguages()">⇄</button>
+
+<select id="targetLang">
+<option value="en">ENGLISH</option>
+<option value="te">TELUGU</option>
+<option value="hi">HINDI</option>
+<option value="kn">KANNADA</option>
+<option value="ta">TAMIL</option>
+</select>
 </div>
+
+<button class="action secondary" onclick="clearTranslator()">CLEAR</button>
+
+<div class="note">Translation appears in the same text box.</div>
+<div class="footer">Presented by Ria <span class="heart">♥</span></div>
 </div>
 
 <!-- UNIT CONVERTER -->
@@ -210,23 +124,18 @@ textarea{
 <h2>UNIT CONVERTER</h2>
 
 <select id="category" onchange="loadUnits()">
- <option value="length">LENGTH</option>
- <option value="area">AREA</option>
- <option value="volume">VOLUME</option>
+<option value="length">LENGTH</option>
+<option value="area">AREA</option>
+<option value="volume">VOLUME</option>
 </select>
 
 <input type="number" id="amount" placeholder="Enter value">
-
 <select id="fromUnit"></select>
 <select id="toUnit"></select>
-
 <button class="action" onclick="convert()">CONVERT</button>
-
 <div id="answer" class="result" style="display:none"></div>
 
-<div class="footer">
- Presented by Ria <span class="heart">♥</span>
-</div>
+<div class="footer">Presented by Ria <span class="heart">♥</span></div>
 </div>
 
 <!-- QR SCANNER -->
@@ -234,10 +143,7 @@ textarea{
 
 <button class="back" onclick="closeQR()">‹ BACK</button>
 <h2>QR CODE SCANNER</h2>
-
-<div class="note">
- Press START SCAN and allow camera permission.
-</div>
+<div class="note">Press START SCAN and allow camera permission.</div>
 
 <button class="action" id="startBtn" onclick="startQR()">START SCAN</button>
 <button class="action secondary" onclick="stopQR()">STOP CAMERA</button>
@@ -245,71 +151,39 @@ textarea{
 <div id="reader"></div>
 <div id="qrResult" class="result" style="display:none"></div>
 
-<div class="footer">
- Presented by Ria <span class="heart">♥</span>
-</div>
+<div class="footer">Presented by Ria <span class="heart">♥</span></div>
 </div>
 
 </div>
 
 <script>
 
-/* PAGE NAVIGATION */
-
+/* NAVIGATION */
 function showPage(id){
  stopQR();
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
 }
+function external(url){window.location.href=url;}
 
-function external(url){
- window.location.href=url;
-}
-
-/* UNIT CONVERTER */
-
+/* CONVERTER */
 const units={
- length:{
-  "Meter":1,
-  "Kilometer":1000,
-  "Centimeter":0.01,
-  "Millimeter":0.001,
-  "Foot":0.3048,
-  "Inch":0.0254
- },
- area:{
-  "Square Meter":1,
-  "Square Foot":0.09290304,
-  "Acre":4046.8564224,
-  "Cent":40.468564224,
-  "Hectare":10000
- },
- volume:{
-  "Liter":1,
-  "Milliliter":0.001,
-  "Cubic Meter":1000,
-  "Cubic Foot":28.3168466
- }
+ length:{"Meter":1,"Kilometer":1000,"Centimeter":0.01,"Millimeter":0.001,"Foot":0.3048,"Inch":0.0254},
+ area:{"Square Meter":1,"Square Foot":0.09290304,"Acre":4046.8564224,"Cent":40.468564224,"Hectare":10000},
+ volume:{"Liter":1,"Milliliter":0.001,"Cubic Meter":1000,"Cubic Foot":28.3168466}
 };
 
 function loadUnits(){
  const type=document.getElementById('category').value;
  const from=document.getElementById('fromUnit');
  const to=document.getElementById('toUnit');
-
- from.innerHTML='';
- to.innerHTML='';
-
+ from.innerHTML='';to.innerHTML='';
  Object.keys(units[type]).forEach(name=>{
   from.add(new Option(name,name));
   to.add(new Option(name,name));
  });
-
  if(to.options.length>1)to.selectedIndex=1;
-
  document.getElementById('answer').style.display='none';
 }
 
@@ -318,94 +192,77 @@ function convert(){
  const value=parseFloat(document.getElementById('amount').value);
  const from=document.getElementById('fromUnit').value;
  const to=document.getElementById('toUnit').value;
-
- if(!Number.isFinite(value)){
-  alert('Please enter a valid number');
-  return;
- }
-
+ if(!Number.isFinite(value)){alert('Please enter a valid number');return;}
  const result=value*units[type][from]/units[type][to];
-
  document.getElementById('answer').style.display='block';
  document.getElementById('answer').innerHTML=
-  '<b>RESULT</b><br><br>'+
-  value+' '+from+'<br>=<br><b>'+
-  Number(result.toPrecision(10))+' '+to+'</b>';
+ '<b>RESULT</b><br><br>'+value+' '+from+'<br>=<br><b>'+
+ Number(result.toPrecision(10))+' '+to+'</b>';
 }
 
 /* RIA TRANSLATOR */
+let originalText='';
 
 function swapLanguages(){
  const from=document.getElementById('sourceLang');
  const to=document.getElementById('targetLang');
-
  const old=from.value;
  from.value=to.value;
  to.value=old;
-
- const input=document.getElementById('sourceText');
- const result=document.getElementById('translateResult');
-
- if(result.style.display!=='none' && result.textContent){
-  input.value=result.textContent;
-  result.style.display='none';
- }
 }
 
 function clearTranslator(){
  document.getElementById('sourceText').value='';
- document.getElementById('translateResult').textContent='';
- document.getElementById('translateResult').style.display='none';
+ originalText='';
+ document.getElementById('translateBtn').textContent='TRANSLATE';
+ document.getElementById('translateBtn').disabled=false;
 }
 
 async function translateText(){
- const text=document.getElementById('sourceText').value.trim();
+ const box=document.getElementById('sourceText');
+ const button=document.getElementById('translateBtn');
+ const text=box.value.trim();
  const from=document.getElementById('sourceLang').value;
  const to=document.getElementById('targetLang').value;
- const result=document.getElementById('translateResult');
- const button=document.getElementById('translateBtn');
 
- if(!text){
-  alert('Please enter text');
+ if(button.textContent==='ORIGINAL'){
+  box.value=originalText;
+  button.textContent='TRANSLATE';
   return;
  }
 
- if(from===to){
-  result.textContent=text;
-  result.style.display='block';
-  return;
- }
+ if(!text){alert('Please enter text');return;}
+ if(from===to){alert('Please select two different languages');return;}
 
+ originalText=text;
  button.disabled=true;
- button.textContent='TRANSLATING...';
- result.style.display='block';
- result.textContent='Please wait...';
+ button.textContent='WAIT...';
+ box.value='Translating...';
 
  try{
   const url='https://api.mymemory.translated.net/get?q='+
    encodeURIComponent(text)+'&langpair='+from+'|'+to;
-
   const response=await fetch(url);
   if(!response.ok)throw new Error('Network error');
-
   const data=await response.json();
 
-  if(data.responseStatus!==200){
+  if(data.responseStatus!==200 || !data.responseData.translatedText){
    throw new Error('Translation unavailable');
   }
 
-  result.textContent=data.responseData.translatedText || 'Translation not available';
+  box.value=data.responseData.translatedText;
+  button.textContent='ORIGINAL';
 
  }catch(error){
-  result.textContent='Translation failed. Please check your internet connection and try again.';
+  box.value=originalText;
+  alert('Translation failed. Please check your internet connection.');
+  button.textContent='TRANSLATE';
  }finally{
   button.disabled=false;
-  button.textContent='TRANSLATE';
  }
 }
 
 /* QR SCANNER */
-
 let scanner=null;
 let scanning=false;
 let starting=false;
@@ -416,46 +273,36 @@ function openQR(){
 }
 
 async function startQR(){
- if(scanning || starting)return;
-
+ if(scanning||starting)return;
  if(!window.isSecureContext){
   alert('Camera requires a secure HTTPS connection.');
   return;
  }
-
  if(!window.Html5Qrcode){
   alert('QR scanner library is not loaded. Please check internet.');
   return;
  }
 
  starting=true;
- const button=document.getElementById('startBtn');
- button.textContent='OPENING CAMERA...';
-
+ document.getElementById('startBtn').textContent='OPENING CAMERA...';
  scanner=new Html5Qrcode('reader');
 
  try{
   await scanner.start(
-   {facingMode:{ideal:'environment'}},
-   {
-    fps:10,
-    qrbox:{width:200,height:200},
-    aspectRatio:1.0
-   },
+   {facingMode:'environment'},
+   {fps:10,qrbox:{width:200,height:200},aspectRatio:1.0},
    async function(decodedText){
     await stopQR();
     showQRResult(decodedText);
    },
-   function(error){ }
+   function(error){}
   );
-
   scanning=true;
-  button.textContent='CAMERA ACTIVE';
-
+  document.getElementById('startBtn').textContent='CAMERA ACTIVE';
  }catch(err){
   scanner=null;
   scanning=false;
-  button.textContent='START SCAN';
+  document.getElementById('startBtn').textContent='START SCAN';
   alert('Camera could not start. Check camera permission.');
  }finally{
   starting=false;
@@ -465,7 +312,6 @@ async function startQR(){
 function showQRResult(text){
  const box=document.getElementById('qrResult');
  box.innerHTML='';
-
  const heading=document.createElement('b');
  heading.textContent='QR DETAILS';
  box.appendChild(heading);
@@ -476,43 +322,28 @@ function showQRResult(text){
  content.textContent=text;
  box.appendChild(content);
 
- const isURL=/^https?:\/\/[^\s]+$/i.test(text.trim());
-
- if(isURL){
+ if(/^https?:\/\/[^\s]+$/i.test(text.trim())){
   const link=document.createElement('a');
   link.className='link';
   link.href=text.trim();
-  link.target='_blank';
-  link.rel='noopener noreferrer';
   link.textContent='OPEN LINK';
   link.style.display='block';
   link.style.marginTop='16px';
   box.appendChild(link);
  }
-
  box.style.display='block';
 }
 
 async function stopQR(){
  const button=document.getElementById('startBtn');
-
- if(scanner && (scanning || starting)){
+ if(scanner&&(scanning||starting)){
   const current=scanner;
-
-  try{
-   await current.stop();
-  }catch(e){}
-
-  try{
-   current.clear();
-  }catch(e){}
-
+  try{await current.stop();}catch(e){}
+  try{current.clear();}catch(e){}
   if(scanner===current)scanner=null;
  }
-
  scanning=false;
  starting=false;
-
  if(button)button.textContent='START SCAN';
 }
 
@@ -521,13 +352,11 @@ async function closeQR(){
  showPage('home');
 }
 
-/* STARTUP */
-
+/* START */
 loadUnits();
 
 </script>
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
 </body>
 </html>
