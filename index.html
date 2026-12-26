@@ -33,9 +33,30 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 #reader video{display:block;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;transform:none!important}
 #reader canvas{max-width:100%!important}
 .link{color:#00d9ff;text-decoration:underline;overflow-wrap:anywhere}
-.translate-row{display:flex;gap:7px;align-items:stretch}
-.translate-row textarea{flex:1;min-width:0;margin:6px 0;min-height:105px}
-.translate-row button{width:88px;flex-shrink:0;margin:6px 0;padding:8px 5px;font-size:14px}
+
+/* COMPACT TRANSLATOR */
+.translate-row{
+ display:flex;
+ gap:5px;
+ align-items:stretch;
+}
+.translate-row textarea{
+ flex:1;
+ min-width:0;
+ width:0;
+ margin:5px 0;
+ min-height:75px;
+ height:75px;
+ padding:9px;
+ font-size:14px;
+}
+.translate-row button{
+ width:70px;
+ flex-shrink:0;
+ margin:5px 0;
+ padding:6px 3px;
+ font-size:12px;
+}
 .langrow{display:flex;gap:7px;align-items:center;margin-top:5px}
 .langrow select{min-width:0;flex:1;font-size:14px;padding:11px 5px}
 .langrow button{width:42px;flex-shrink:0;padding:10px 4px;margin:6px 0}
@@ -83,7 +104,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </button>
 
 <button class="app" onclick="showPage('translator')">
-<span class="ico">文</span> TRANSLATOR <span class="arrow">›</span>
+<span class="ico">Aa</span> TRANSLATOR <span class="arrow">›</span>
 </button>
 
 <button class="app" onclick="external('https://m.cricbuzz.com/')">
