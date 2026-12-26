@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#101820">
 <title>RIA HUB</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif}
@@ -16,11 +17,11 @@ header{text-align:center;color:#00d9ff;font-size:25px;font-weight:bold;padding:1
 .app:active{background:#087e9c}
 .ico{color:#00d9ff;font-size:23px;width:29px;text-align:center}
 .arrow{margin-left:auto;color:#9eb7c8}
-.footer{text-align:center;color:#aabac6;font-size:12px;margin-top:25px}
+.footer{text-align:center;color:#aabac6;font-size:12px;margin-top:25px;margin-bottom:15px}
 .heart{color:#ff3030}
 .page{display:none}
 .page.active{display:block}
-.back{width:100%;padding:12px;background:#34495e;color:white;border:0;border-radius:6px;font-size:16px;font-weight:bold;margin-bottom:16px}
+.back{width:100%;padding:12px;background:#34495e;color:white;border:0;border-radius:6px;font-size:16px;font-weight:bold;margin-top:12px;margin-bottom:16px}
 h2{text-align:center;color:#00d9ff;font-size:21px;margin:12px 0 18px}
 input,select,textarea{width:100%;padding:13px;background:#263e52;color:white;border:1px solid #50677c;border-radius:6px;font-size:16px;margin:6px 0}
 textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
@@ -40,6 +41,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 .langrow button{width:42px;flex-shrink:0;padding:10px 4px;margin:6px 0}
 </style>
 </head>
+
 <body>
 
 <header>RIA HUB</header>
@@ -47,6 +49,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 
 <div class="container">
 
+<!-- HOME PAGE -->
 <div id="home" class="page active">
 
 <button class="app" onclick="external('https://mail.google.com/mail/u/0/')">
@@ -78,12 +81,12 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </button>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
+
 </div>
 
-<!-- RIA TRANSLATOR -->
+<!-- TRANSLATOR PAGE -->
 <div id="translator" class="page">
 
-<button class="back" onclick="showPage('home')">‹ BACK</button>
 <h2>RIA TRANSLATOR</h2>
 
 <div class="translate-row">
@@ -92,6 +95,7 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </div>
 
 <div class="langrow">
+
 <select id="sourceLang">
 <option value="te">TELUGU</option>
 <option value="en">ENGLISH</option>
@@ -109,18 +113,23 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 <option value="kn">KANNADA</option>
 <option value="ta">TAMIL</option>
 </select>
+
 </div>
 
 <button class="action secondary" onclick="clearTranslator()">CLEAR</button>
 
 <div class="note">Translation appears in the same text box.</div>
+
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
+
+<!-- BACK AT BOTTOM -->
+<button class="back" onclick="showPage('home')">‹ BACK</button>
+
 </div>
 
-<!-- UNIT CONVERTER -->
+<!-- UNIT CONVERTER PAGE -->
 <div id="converter" class="page">
 
-<button class="back" onclick="showPage('home')">‹ BACK</button>
 <h2>UNIT CONVERTER</h2>
 
 <select id="category" onchange="loadUnits()">
@@ -130,28 +139,41 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 </select>
 
 <input type="number" id="amount" placeholder="Enter value">
+
 <select id="fromUnit"></select>
 <select id="toUnit"></select>
+
 <button class="action" onclick="convert()">CONVERT</button>
+
 <div id="answer" class="result" style="display:none"></div>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
+
+<!-- BACK AT BOTTOM -->
+<button class="back" onclick="showPage('home')">‹ BACK</button>
+
 </div>
 
-<!-- QR SCANNER -->
+<!-- QR SCANNER PAGE -->
 <div id="qrpage" class="page">
 
-<button class="back" onclick="closeQR()">‹ BACK</button>
 <h2>QR CODE SCANNER</h2>
+
 <div class="note">Press START SCAN and allow camera permission.</div>
 
 <button class="action" id="startBtn" onclick="startQR()">START SCAN</button>
+
 <button class="action secondary" onclick="stopQR()">STOP CAMERA</button>
 
 <div id="reader"></div>
+
 <div id="qrResult" class="result" style="display:none"></div>
 
 <div class="footer">Presented by Ria <span class="heart">♥</span></div>
+
+<!-- BACK AT BOTTOM -->
+<button class="back" onclick="closeQR()">‹ BACK</button>
+
 </div>
 
 </div>
@@ -161,66 +183,118 @@ textarea{min-height:100px;resize:vertical;font-family:Arial,sans-serif}
 /* NAVIGATION */
 function showPage(id){
  stopQR();
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
  document.getElementById(id).classList.add('active');
+
  window.scrollTo(0,0);
 }
-function external(url){window.location.href=url;}
 
-/* CONVERTER */
+function external(url){
+ window.location.href=url;
+}
+
+/* UNIT CONVERTER */
 const units={
- length:{"Meter":1,"Kilometer":1000,"Centimeter":0.01,"Millimeter":0.001,"Foot":0.3048,"Inch":0.0254},
- area:{"Square Meter":1,"Square Foot":0.09290304,"Acre":4046.8564224,"Cent":40.468564224,"Hectare":10000},
- volume:{"Liter":1,"Milliliter":0.001,"Cubic Meter":1000,"Cubic Foot":28.3168466}
+ length:{
+  "Meter":1,
+  "Kilometer":1000,
+  "Centimeter":0.01,
+  "Millimeter":0.001,
+  "Foot":0.3048,
+  "Inch":0.0254
+ },
+ area:{
+  "Square Meter":1,
+  "Square Foot":0.09290304,
+  "Acre":4046.8564224,
+  "Cent":40.468564224,
+  "Hectare":10000
+ },
+ volume:{
+  "Liter":1,
+  "Milliliter":0.001,
+  "Cubic Meter":1000,
+  "Cubic Foot":28.3168466
+ }
 };
 
 function loadUnits(){
+
  const type=document.getElementById('category').value;
  const from=document.getElementById('fromUnit');
  const to=document.getElementById('toUnit');
- from.innerHTML='';to.innerHTML='';
+
+ from.innerHTML='';
+ to.innerHTML='';
+
  Object.keys(units[type]).forEach(name=>{
   from.add(new Option(name,name));
   to.add(new Option(name,name));
  });
- if(to.options.length>1)to.selectedIndex=1;
+
+ if(to.options.length>1){
+  to.selectedIndex=1;
+ }
+
  document.getElementById('answer').style.display='none';
 }
 
 function convert(){
+
  const type=document.getElementById('category').value;
  const value=parseFloat(document.getElementById('amount').value);
  const from=document.getElementById('fromUnit').value;
  const to=document.getElementById('toUnit').value;
- if(!Number.isFinite(value)){alert('Please enter a valid number');return;}
+
+ if(!Number.isFinite(value)){
+  alert('Please enter a valid number');
+  return;
+ }
+
  const result=value*units[type][from]/units[type][to];
+
  document.getElementById('answer').style.display='block';
+
  document.getElementById('answer').innerHTML=
- '<b>RESULT</b><br><br>'+value+' '+from+'<br>=<br><b>'+
- Number(result.toPrecision(10))+' '+to+'</b>';
+ '<b>RESULT</b><br><br>'+
+ value+' '+from+
+ '<br>=<br><b>'+
+ Number(result.toPrecision(10))+' '+to+
+ '</b>';
 }
 
 /* RIA TRANSLATOR */
 let originalText='';
 
 function swapLanguages(){
+
  const from=document.getElementById('sourceLang');
  const to=document.getElementById('targetLang');
+
  const old=from.value;
+
  from.value=to.value;
  to.value=old;
 }
 
 function clearTranslator(){
+
  document.getElementById('sourceText').value='';
  originalText='';
+
  document.getElementById('translateBtn').textContent='TRANSLATE';
  document.getElementById('translateBtn').disabled=false;
 }
 
 async function translateText(){
+
  const box=document.getElementById('sourceText');
  const button=document.getElementById('translateBtn');
+
  const text=box.value.trim();
  const from=document.getElementById('sourceLang').value;
  const to=document.getElementById('targetLang').value;
@@ -231,8 +305,15 @@ async function translateText(){
   return;
  }
 
- if(!text){alert('Please enter text');return;}
- if(from===to){alert('Please select two different languages');return;}
+ if(!text){
+  alert('Please enter text');
+  return;
+ }
+
+ if(from===to){
+  alert('Please select two different languages');
+  return;
+ }
 
  originalText=text;
  button.disabled=true;
@@ -240,10 +321,16 @@ async function translateText(){
  box.value='Translating...';
 
  try{
+
   const url='https://api.mymemory.translated.net/get?q='+
    encodeURIComponent(text)+'&langpair='+from+'|'+to;
+
   const response=await fetch(url);
-  if(!response.ok)throw new Error('Network error');
+
+  if(!response.ok){
+   throw new Error('Network error');
+  }
+
   const data=await response.json();
 
   if(data.responseStatus!==200 || !data.responseData.translatedText){
@@ -254,11 +341,17 @@ async function translateText(){
   button.textContent='ORIGINAL';
 
  }catch(error){
+
   box.value=originalText;
+
   alert('Translation failed. Please check your internet connection.');
+
   button.textContent='TRANSLATE';
+
  }finally{
+
   button.disabled=false;
+
  }
 }
 
@@ -268,87 +361,140 @@ let scanning=false;
 let starting=false;
 
 function openQR(){
+
  showPage('qrpage');
+
  document.getElementById('qrResult').style.display='none';
 }
 
 async function startQR(){
+
  if(scanning||starting)return;
+
  if(!window.isSecureContext){
   alert('Camera requires a secure HTTPS connection.');
   return;
  }
+
  if(!window.Html5Qrcode){
   alert('QR scanner library is not loaded. Please check internet.');
   return;
  }
 
  starting=true;
+
  document.getElementById('startBtn').textContent='OPENING CAMERA...';
+
  scanner=new Html5Qrcode('reader');
 
  try{
+
   await scanner.start(
    {facingMode:'environment'},
    {fps:10,qrbox:{width:200,height:200},aspectRatio:1.0},
+
    async function(decodedText){
+
     await stopQR();
     showQRResult(decodedText);
+
    },
+
    function(error){}
+
   );
+
   scanning=true;
+
   document.getElementById('startBtn').textContent='CAMERA ACTIVE';
+
  }catch(err){
+
   scanner=null;
   scanning=false;
+
   document.getElementById('startBtn').textContent='START SCAN';
+
   alert('Camera could not start. Check camera permission.');
+
  }finally{
+
   starting=false;
+
  }
 }
 
 function showQRResult(text){
+
  const box=document.getElementById('qrResult');
+
  box.innerHTML='';
+
  const heading=document.createElement('b');
  heading.textContent='QR DETAILS';
+
  box.appendChild(heading);
 
  const content=document.createElement('div');
+
  content.style.marginTop='12px';
  content.style.overflowWrap='anywhere';
  content.textContent=text;
+
  box.appendChild(content);
 
  if(/^https?:\/\/[^\s]+$/i.test(text.trim())){
+
   const link=document.createElement('a');
+
   link.className='link';
   link.href=text.trim();
   link.textContent='OPEN LINK';
   link.style.display='block';
   link.style.marginTop='16px';
+
   box.appendChild(link);
+
  }
+
  box.style.display='block';
 }
 
 async function stopQR(){
+
  const button=document.getElementById('startBtn');
+
  if(scanner&&(scanning||starting)){
+
   const current=scanner;
-  try{await current.stop();}catch(e){}
-  try{current.clear();}catch(e){}
-  if(scanner===current)scanner=null;
+
+  try{
+   await current.stop();
+  }catch(e){}
+
+  try{
+   current.clear();
+  }catch(e){}
+
+  if(scanner===current){
+   scanner=null;
+  }
+
  }
+
  scanning=false;
  starting=false;
- if(button)button.textContent='START SCAN';
+
+ if(button){
+  button.textContent='START SCAN';
+ }
+
 }
 
 async function closeQR(){
+
  await stopQR();
+
  showPage('home');
 }
 
@@ -358,5 +504,6 @@ loadUnits();
 </script>
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
 </body>
 </html>
