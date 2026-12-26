@@ -10,126 +10,106 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#101820;
- color:white;
+ margin:0;background:#101820;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- text-align:center;
- color:#00d9ff;
- font-size:25px;
- font-weight:bold;
+ text-align:center;color:#00d9ff;
+ font-size:25px;font-weight:bold;
  padding:17px 8px 5px;
 }
 .sub{
- text-align:center;
- color:#9eb7c8;
- font-size:12px;
- margin-bottom:17px;
+ text-align:center;color:#9eb7c8;
+ font-size:12px;margin-bottom:17px;
 }
 .container{
- width:100%;
- max-width:340px;
- margin:auto;
- padding:8px 12px 20px;
+ width:100%;max-width:340px;
+ margin:auto;padding:8px 12px 20px;
 }
 .app{
- width:100%;
- min-height:53px;
- background:#263e52;
- color:white;
- border:0;
- border-radius:7px;
- margin-bottom:10px;
- padding:13px;
- font-size:17px;
- font-weight:bold;
- text-align:left;
- display:flex;
- align-items:center;
- gap:13px;
+ width:100%;min-height:53px;
+ background:#263e52;color:white;
+ border:0;border-radius:7px;
+ margin-bottom:10px;padding:13px;
+ font-size:17px;font-weight:bold;
+ text-align:left;display:flex;
+ align-items:center;gap:13px;
 }
 .app:active{background:#087e9c}
 .ico{
- color:#00d9ff;
- font-size:23px;
- width:29px;
- text-align:center;
+ color:#00d9ff;font-size:23px;
+ width:29px;text-align:center;
 }
-.arrow{
- margin-left:auto;
- color:#9eb7c8;
-}
+.arrow{margin-left:auto;color:#9eb7c8}
 .footer{
- text-align:center;
- color:#aabac6;
- font-size:12px;
- margin-top:25px;
+ text-align:center;color:#aabac6;
+ font-size:12px;margin-top:25px;
 }
 .heart{color:#ff3030}
 .page{display:none}
 .page.active{display:block}
 .back{
- width:100%;
- padding:12px;
- background:#34495e;
- color:white;
- border:0;
- border-radius:6px;
- font-size:16px;
- font-weight:bold;
+ width:100%;padding:12px;
+ background:#34495e;color:white;
+ border:0;border-radius:6px;
+ font-size:16px;font-weight:bold;
  margin-bottom:16px;
 }
 h2{
- text-align:center;
- color:#00d9ff;
- font-size:21px;
- margin:12px 0 18px;
+ text-align:center;color:#00d9ff;
+ font-size:21px;margin:12px 0 18px;
 }
-input,select{
- width:100%;
- padding:13px;
- background:#263e52;
- color:white;
+input,select,textarea{
+ width:100%;padding:13px;
+ background:#263e52;color:white;
  border:1px solid #50677c;
- border-radius:6px;
- font-size:16px;
+ border-radius:6px;font-size:16px;
  margin:6px 0;
 }
+textarea{
+ min-height:85px;resize:vertical;
+ font-family:Arial,sans-serif;
+}
 .action{
- width:100%;
- padding:13px;
- border:0;
- border-radius:6px;
- background:#087e9c;
- color:white;
- font-size:16px;
- font-weight:bold;
+ width:100%;padding:13px;
+ border:0;border-radius:6px;
+ background:#087e9c;color:white;
+ font-size:16px;font-weight:bold;
  margin:7px 0;
 }
+.secondary{background:#34495e}
 .result{
- background:#263e52;
- padding:13px;
- border-radius:6px;
- margin-top:12px;
- font-size:16px;
- overflow-wrap:anywhere;
+ background:#263e52;padding:13px;
+ border-radius:6px;margin-top:12px;
+ font-size:16px;overflow-wrap:anywhere;
 }
 .note{
- color:#9eb7c8;
- font-size:12px;
- text-align:center;
- margin:12px 0;
+ color:#9eb7c8;font-size:12px;
+ text-align:center;margin:12px 0;
 }
 #reader{
- width:100%;
- margin-top:12px;
- overflow:hidden;
+ width:100%;margin-top:12px;
+ overflow:hidden;border-radius:8px;
 }
 #reader video{
+ display:block;
+ width:100%!important;
+ height:auto!important;
  max-width:100%!important;
+ object-fit:contain!important;
+ transform:none!important;
 }
+#reader canvas{max-width:100%!important}
+.link{
+ color:#00d9ff;
+ text-decoration:underline;
+ overflow-wrap:anywhere;
+}
+.langrow{
+ display:flex;gap:8px;align-items:center;
+}
+.langrow select{min-width:0;flex:1}
+#translateResult{white-space:pre-wrap}
 </style>
 </head>
 
@@ -140,14 +120,14 @@ input,select{
 
 <div class="container">
 
-<!-- MAIN MENU -->
+<!-- HOME -->
 <div id="home" class="page active">
 
 <button class="app" onclick="external('https://mail.google.com/mail/u/0/')">
  <span class="ico">✉</span> GMAIL <span class="arrow">›</span>
 </button>
 
-<button class="app" onclick="external('https://translate.google.com/')">
+<button class="app" onclick="showPage('translator')">
  <span class="ico">文</span> TRANSLATOR <span class="arrow">›</span>
 </button>
 
@@ -176,6 +156,53 @@ input,select{
 </div>
 </div>
 
+<!-- TRANSLATOR -->
+<div id="translator" class="page">
+
+<button class="back" onclick="showPage('home')">‹ BACK</button>
+<h2>RIA TRANSLATOR</h2>
+
+<div class="langrow">
+ <select id="sourceLang">
+  <option value="te">TELUGU</option>
+  <option value="en">ENGLISH</option>
+  <option value="hi">HINDI</option>
+  <option value="kn">KANNADA</option>
+  <option value="ta">TAMIL</option>
+ </select>
+
+ <button class="action" style="width:48px;margin:6px 0" onclick="swapLanguages()">⇄</button>
+
+ <select id="targetLang">
+  <option value="en">ENGLISH</option>
+  <option value="te">TELUGU</option>
+  <option value="hi">HINDI</option>
+  <option value="kn">KANNADA</option>
+  <option value="ta">TAMIL</option>
+ </select>
+</div>
+
+<textarea id="sourceText" placeholder="Type your text here..."></textarea>
+
+<button class="action" onclick="translateText()" id="translateBtn">
+ TRANSLATE
+</button>
+
+<button class="action secondary" onclick="clearTranslator()">
+ CLEAR
+</button>
+
+<div id="translateResult" class="result" style="display:none"></div>
+
+<div class="note">
+ Ria Translator · Five Languages
+</div>
+
+<div class="footer">
+ Presented by Ria <span class="heart">♥</span>
+</div>
+</div>
+
 <!-- UNIT CONVERTER -->
 <div id="converter" class="page">
 
@@ -184,7 +211,7 @@ input,select{
 
 <select id="category" onchange="loadUnits()">
  <option value="length">LENGTH</option>
- <option value="area">LAND AREA</option>
+ <option value="area">AREA</option>
  <option value="volume">VOLUME</option>
 </select>
 
@@ -213,10 +240,9 @@ input,select{
 </div>
 
 <button class="action" id="startBtn" onclick="startQR()">START SCAN</button>
-<button class="action" style="background:#34495e" onclick="stopQR()">STOP CAMERA</button>
+<button class="action secondary" onclick="stopQR()">STOP CAMERA</button>
 
 <div id="reader"></div>
-
 <div id="qrResult" class="result" style="display:none"></div>
 
 <div class="footer">
@@ -227,12 +253,13 @@ input,select{
 </div>
 
 <script>
+
 /* PAGE NAVIGATION */
 
 function showPage(id){
  stopQR();
  document.querySelectorAll('.page').forEach(p=>{
-   p.classList.remove('active');
+  p.classList.remove('active');
  });
  document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
@@ -276,12 +303,13 @@ function loadUnits(){
  from.innerHTML='';
  to.innerHTML='';
 
- Object.keys(units[type]).forEach((name,i)=>{
+ Object.keys(units[type]).forEach(name=>{
   from.add(new Option(name,name));
   to.add(new Option(name,name));
  });
 
  if(to.options.length>1)to.selectedIndex=1;
+
  document.getElementById('answer').style.display='none';
 }
 
@@ -305,18 +333,90 @@ function convert(){
   Number(result.toPrecision(10))+' '+to+'</b>';
 }
 
+/* RIA TRANSLATOR */
+
+function swapLanguages(){
+ const from=document.getElementById('sourceLang');
+ const to=document.getElementById('targetLang');
+
+ const old=from.value;
+ from.value=to.value;
+ to.value=old;
+
+ const input=document.getElementById('sourceText');
+ const result=document.getElementById('translateResult');
+
+ if(result.style.display!=='none' && result.textContent){
+  input.value=result.textContent;
+  result.style.display='none';
+ }
+}
+
+function clearTranslator(){
+ document.getElementById('sourceText').value='';
+ document.getElementById('translateResult').textContent='';
+ document.getElementById('translateResult').style.display='none';
+}
+
+async function translateText(){
+ const text=document.getElementById('sourceText').value.trim();
+ const from=document.getElementById('sourceLang').value;
+ const to=document.getElementById('targetLang').value;
+ const result=document.getElementById('translateResult');
+ const button=document.getElementById('translateBtn');
+
+ if(!text){
+  alert('Please enter text');
+  return;
+ }
+
+ if(from===to){
+  result.textContent=text;
+  result.style.display='block';
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='TRANSLATING...';
+ result.style.display='block';
+ result.textContent='Please wait...';
+
+ try{
+  const url='https://api.mymemory.translated.net/get?q='+
+   encodeURIComponent(text)+'&langpair='+from+'|'+to;
+
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Network error');
+
+  const data=await response.json();
+
+  if(data.responseStatus!==200){
+   throw new Error('Translation unavailable');
+  }
+
+  result.textContent=data.responseData.translatedText || 'Translation not available';
+
+ }catch(error){
+  result.textContent='Translation failed. Please check your internet connection and try again.';
+ }finally{
+  button.disabled=false;
+  button.textContent='TRANSLATE';
+ }
+}
+
 /* QR SCANNER */
 
 let scanner=null;
 let scanning=false;
+let starting=false;
 
 function openQR(){
  showPage('qrpage');
  document.getElementById('qrResult').style.display='none';
 }
 
-function startQR(){
- if(scanning)return;
+async function startQR(){
+ if(scanning || starting)return;
 
  if(!window.isSecureContext){
   alert('Camera requires a secure HTTPS connection.');
@@ -328,46 +428,96 @@ function startQR(){
   return;
  }
 
+ starting=true;
+ const button=document.getElementById('startBtn');
+ button.textContent='OPENING CAMERA...';
+
  scanner=new Html5Qrcode('reader');
 
- scanner.start(
-  {facingMode:'environment'},
-  {fps:8,qrbox:{width:190,height:190}},
-  function(decodedText){
-   document.getElementById('qrResult').style.display='block';
-   document.getElementById('qrResult').innerHTML=
-    '<b>QR DETAILS</b><br><br>'+
-    '<div></div>';
+ try{
+  await scanner.start(
+   {facingMode:{ideal:'environment'}},
+   {
+    fps:10,
+    qrbox:{width:200,height:200},
+    aspectRatio:1.0
+   },
+   async function(decodedText){
+    await stopQR();
+    showQRResult(decodedText);
+   },
+   function(error){ }
+  );
 
-   document.getElementById('qrResult').querySelector('div')
-    .textContent=decodedText;
-
-   stopQR();
-  },
-  function(error){ }
- ).then(()=>{
   scanning=true;
- }).catch(err=>{
-  scanner=null;
-  alert('Camera permission failed or camera is unavailable.');
- });
-}
+  button.textContent='CAMERA ACTIVE';
 
-function stopQR(){
- if(scanner && scanning){
-  scanner.stop().then(()=>{
-   scanner.clear();
-   scanner=null;
-   scanning=false;
-  }).catch(()=>{
-   scanner=null;
-   scanning=false;
-  });
+ }catch(err){
+  scanner=null;
+  scanning=false;
+  button.textContent='START SCAN';
+  alert('Camera could not start. Check camera permission.');
+ }finally{
+  starting=false;
  }
 }
 
-function closeQR(){
- stopQR();
+function showQRResult(text){
+ const box=document.getElementById('qrResult');
+ box.innerHTML='';
+
+ const heading=document.createElement('b');
+ heading.textContent='QR DETAILS';
+ box.appendChild(heading);
+
+ const content=document.createElement('div');
+ content.style.marginTop='12px';
+ content.style.overflowWrap='anywhere';
+ content.textContent=text;
+ box.appendChild(content);
+
+ const isURL=/^https?:\/\/[^\s]+$/i.test(text.trim());
+
+ if(isURL){
+  const link=document.createElement('a');
+  link.className='link';
+  link.href=text.trim();
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.textContent='OPEN LINK';
+  link.style.display='block';
+  link.style.marginTop='16px';
+  box.appendChild(link);
+ }
+
+ box.style.display='block';
+}
+
+async function stopQR(){
+ const button=document.getElementById('startBtn');
+
+ if(scanner && (scanning || starting)){
+  const current=scanner;
+
+  try{
+   await current.stop();
+  }catch(e){}
+
+  try{
+   current.clear();
+  }catch(e){}
+
+  if(scanner===current)scanner=null;
+ }
+
+ scanning=false;
+ starting=false;
+
+ if(button)button.textContent='START SCAN';
+}
+
+async function closeQR(){
+ await stopQR();
  showPage('home');
 }
 
